@@ -1,0 +1,301 @@
+Picking up tip from A1 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into A2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into A3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into A4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into A5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into A6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into A7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into A8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into A12 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into B2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into B3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into B4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into B5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into B6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into B7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into B8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into B12 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into C2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into C3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into C4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into C5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into C6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into C7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into C8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 100.0 uL from A1 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 100.0 uL into C12 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from B1 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 200.0 uL from A2 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 200.0 uL into A1 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 200.0 uL from A2 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 200.0 uL into B1 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Aspirating 200.0 uL from A2 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dispensing 200.0 uL into C1 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from C1 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from A1 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into A2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from A2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from D1 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from A2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into A3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from A3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from E1 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from A3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into A4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from A4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from F1 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from A4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into A5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from A5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from G1 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from A5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into A6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from A6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from H1 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from A6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into A7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from A7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from A2 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from A7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into A8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from A8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from A8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into A8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from B2 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from B1 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into B2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from B2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from C2 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from B2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into B3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from B3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from D2 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from B3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into B4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from B4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from E2 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from B4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into B5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from B5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from F2 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from B5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into B6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from B6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from G2 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from B6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into B7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from B7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from H2 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from B7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into B8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from B8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from B8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into B8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from A3 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from C1 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into C2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from C2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from B3 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from C2 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into C3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from C3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from C3 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from C3 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into C4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from C4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from D3 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from C4 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into C5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from C5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from E3 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from C5 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into C6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from C6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from F3 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from C6 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into C7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from C7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from G3 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from C7 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into C8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Mixing 3 times with a volume of 160.0 ul
+	Aspirating 160.0 uL from C8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Aspirating 160.0 uL from C8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+	Dispensing 160.0 uL into C8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from H3 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from A8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into A12 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from A4 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from B8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into A12 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
+Picking up tip from B4 of Opentrons OT-2 96 Tip Rack 300 µL on slot 3
+Aspirating 100.0 uL from C8 of Corning 96 Well Plate 360 µL Flat on slot 1 at 92.86 uL/sec
+Dispensing 100.0 uL into A12 of NEST 12 Well Reservoir 15 mL on slot 2 at 92.86 uL/sec
+Dropping tip into A1 of Opentrons Fixed Trash on slot 12
