@@ -19,17 +19,16 @@ and it never moves a robot without a person explicitly approving that run.
 
 **Runs end to end today**
 
-- The OT-2 MCP server: reads the deck over the Opentrons HTTP API, reports run
-  status, homes the robot, generates protocols, and can upload and execute them
-  under an explicit approval gate. The read, status, home and generate tools have
-  been run against a physical OT-2. **The execution tools — `upload_protocol`,
-  `start_run`, `pause_run`, `resume_run`, `stop_run` — have not yet been run
-  against a physical OT-2.** They are written against the documented Opentrons
-  HTTP API and their refusal paths are tested, but no robot has executed a
-  protocol through them.
-- The Biomek FXP MCP server: reads deck and method variables over COM and
-  generates `.mth` method files. Generated files have been opened and validated
-  in Biomek Software on a real instrument.
+- The OT-2 MCP server: reports run status, homes the robot, generates protocols,
+  and can upload and execute them under an explicit approval gate. It was run
+  against a physical OT-2 on November 20, 2026, and the logs are in
+  `hardware_logs/` exactly as the verification script wrote them. Through this
+  server, `get_run_status`, `create_protocol`, `upload_protocol` and `home_robot`
+  passed. **`read_deck` failed:** that robot's API has no `/labware` path, so the
+  server returned its mock deck and nothing was read from the robot. `start_run`,
+  `pause_run`, `resume_run` and `stop_run` are not covered by a committed log;
+  their paths are tested against a fake robot. No liquid has been moved through
+  this server.
 - The Hamilton MCP server: generates PyLabRobot protocols for a STAR/STARlet and
   dry-runs them through PyLabRobot's chatterbox backend, which logs every command
   instead of sending it to hardware. Verified in simulation. 
@@ -73,6 +72,10 @@ and it never moves a robot without a person explicitly approving that run.
   Plans are simulated with tip and volume tracking, and an approval token covers
   the exact commands that would be sent. Simulation only. The live path through
   PyLabRobot's OT-2 backend has never been run against a physical robot.
+- The Biomek FXP MCP server: written to read deck and method variables over COM
+  and to generate `.mth` method files. It has not been connected to an
+  instrument, and the generated files have not been opened or validated in
+  Biomek Software.
 - The Cellario MCP server: the four tools are implemented against the
   `CellarioAutomation.Application` COM interface, but this connector has only
   been exercised in mock mode. It has not been run against a physical workcell.
@@ -92,6 +95,23 @@ and it never moves a robot without a person explicitly approving that run.
   rewrite. See `docs/MHS_INTEROP.md`.
 - The `resources/` labware library. `protocols/` is created at runtime as the
   output directory for `create_protocol()`.
+
+## Browser pages
+
+Two pages are published at <https://nygmeta.github.io/OpenLabAI/>. Neither
+controls a robot.
+
+- **Planner.** Plans one procedure, a serial dilution on the OT-2. Code calculates
+  every volume, checks the plan, and after a named approval writes an Opentrons
+  protocol file and a run record. Files written for two sets of values pass the
+  Opentrons simulator. No file from it has been run on a robot.
+- **Deck simulator.** Checks a planned plate move on a model of a Hamilton STARlet
+  deck and refuses one that would collide, break a rule, or ask for something the
+  gripper cannot do. Deck and labware sizes come from PyLabRobot; the gripper
+  dimensions are assumed. It is not Hamilton software, and its answers have not
+  been compared with an instrument.
+
+Their code is in pull request #4 and is not yet on the main branch.
 
 ## Safety and Control
 
@@ -159,12 +179,12 @@ experiment and reviews a generated protocol instead of writing one.
 
 Status values mean: **Implemented** — the tools work and have been run against a
 physical instrument. **Partial** — the code is written but has only run in mock
-mode. **Planned** — not built.
+mode or in simulation. **Planned** — not built.
 
 | Instrument | Status | Interface | What is implemented | What is not |
 |---|---|---|---|---|
-| Opentrons OT-2 | Implemented — partly verified on hardware | Opentrons HTTP API, port 31950 | `read_deck`, `get_run_status`, `home_robot`, `create_protocol` (Opentrons API and PyLabRobot formats), plus `upload_protocol`, `start_run`, `pause_run`, `resume_run`, `stop_run`. Read, status, home and generate have run against a physical OT-2. | The execution tools have not been run against a physical OT-2. Their refusal paths are tested; the successful-run path is not hardware-verified. |
-| Beckman Biomek FXP | Implemented — verified on hardware | COM (`BiomekFX.Application`), Windows | `read_deck`, `get_variables`, `create_protocol` writing `.mth` XML. Generated methods opened and validated in Biomek Software. | No runtime execution — the FXP exposes no runtime API in its standard configuration. Methods are run manually. |
+| Opentrons OT-2 | Implemented — partly verified on hardware | Opentrons HTTP API, port 31950 | `read_deck`, `get_run_status`, `home_robot`, `create_protocol` (Opentrons API and PyLabRobot formats), plus `upload_protocol`, `start_run`, `pause_run`, `resume_run`, `stop_run`. On a physical OT-2 (logs of November 20, 2026 in `hardware_logs/`), `get_run_status`, `create_protocol`, `upload_protocol` and `home_robot` passed. | `read_deck` failed on that robot: its API has no `/labware` path, so the server returned its mock deck. `start_run`, `pause_run`, `resume_run` and `stop_run` are not covered by a committed log. No liquid has been moved. |
+| Beckman Biomek FXP | Partial — not verified on an instrument | COM (`BiomekFX.Application`), Windows | `read_deck`, `get_variables`, `create_protocol` writing `.mth` XML. | Not connected to an instrument. Generated methods have not been opened or validated in Biomek Software. No runtime execution — the FXP exposes no runtime API in its standard configuration. Methods are run manually. |
 | Hamilton STAR/STARlet | Partial — simulation only | PyLabRobot STAR backend | `read_deck`, `get_status`, `create_protocol`, `simulate_protocol`. Generated protocols dry-run through PyLabRobot's chatterbox backend. | Never connected to a physical Hamilton. No execution tool. A live connection needs Windows, USB and the libusbK driver, none of it exercised. |
 | Cellario workcells | Partial — mock mode only | COM (`CellarioAutomation.Application`), Windows | `schedule_run`, `get_device_status`, `query_queue`, `get_batch_list` are written against the documented COM interface. | Not yet run against a physical workcell. All results to date are from the mock responder. |
 | Tecan Freedom EVO | Planned | PyLabRobot | Nothing. | Everything. |
@@ -416,8 +436,8 @@ If you use OpenLabAI, please link to this repository. There is no paper to cite.
 
 This work builds on:
 
-- [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) — Wierenga, Golas, Ho and
-  Coley, 2023. [doi:10.1101/2023.07.10.547733](https://doi.org/10.1101/2023.07.10.547733)
+- [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) — Wierenga, Golas, Ho,
+  Coley and Esvelt, 2023. [doi:10.1101/2023.07.10.547733](https://doi.org/10.1101/2023.07.10.547733)
 - [Scattered Forest Search](https://codespace-optimization.github.io/) — Light et al., 2024
 - [Pioneer Labs NGS library prep](https://github.com/Pioneer-Research-Labs/ngs_library_prep)
 
@@ -429,8 +449,9 @@ Built by **Ainur Nygmet** at ZenoVistaAI Inc.
 
 Several years as a lab automation engineer at Guardant Health, Personalis, and
 Hexagon Bio: 50+ Hamilton methods developed, 40+ scientists trained on lab
-automation, certified Cellario operator. DDemonstrated live humanoid teleoperation for laboratory work at the SLAS 2026 International Conference and Exhibition in Boston, February 2026 International Conference and Exhibition in Boston,
-February 2026 — see [examples/slas_boston_case_study.md](examples/slas_boston_case_study.md).
+automation, certified Cellario operator. Demonstrated live humanoid teleoperation
+for laboratory work at the SLAS 2026 International Conference and Exhibition in
+Boston, February 2026 — see [examples/slas_boston_case_study.md](examples/slas_boston_case_study.md).
 
 This project exists because I was the bottleneck.
 

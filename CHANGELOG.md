@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Corrected
+- README hardware status. OT-2: the status now follows the committed logs of
+  November 20, 2026 (`get_run_status`, `create_protocol`, `upload_protocol` and
+  `home_robot` passed; `read_deck` failed; `start_run`, `pause_run`, `resume_run`
+  and `stop_run` are not covered by a committed log). Biomek: the server has not
+  been connected to an instrument and its generated files have not been validated
+  in Biomek Software; it moves from "Implemented" to "Partial".
+
 ### Added
 - GitHub Actions workflow that runs every test suite on each push and pull request.
 - `mcp_servers/fake_ot2.py`, a fake Opentrons HTTP API for tests, and
