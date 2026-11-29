@@ -47,3 +47,11 @@ jobs:
 
       - name: Teleoperation layer
         run: python teleop/test_teleop.py
+
+      # The deck simulator has one engine in Python and one in JavaScript (for the
+      # browser page). Both run the same cases in simulator/cases.json.
+      - name: Deck simulator (Python engine, checked against PyLabRobot)
+        run: python simulator/test_deck_sim.py
+
+      - name: Deck simulator (JavaScript engine)
+        run: node web/test_deck_sim.js
