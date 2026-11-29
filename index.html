@@ -14,9 +14,12 @@
   header .name { font-size:26px; font-weight:700; letter-spacing:.01em; }
   header .name span { color:#7dd3c8; }
   header p { margin:6px 0 0; max-width:760px; color:#dbe4f0; }
+  header .row { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+  .toplinks a { color:#dbe4f0; text-decoration:none; font-size:14px; padding:6px 12px; border-radius:20px; border:1px solid #47607f; margin-left:6px; white-space:nowrap; }
+  .toplinks a.on { background:#fff; color:var(--navy); border-color:#fff; font-weight:600; }
   .label { background:#eef3f8; border:1px solid #c9d6e4; color:#27405f; border-radius:8px; padding:9px 13px; margin:16px 0 14px; font-size:14px; }
   h2 { font-size:19px; margin:26px 0 8px; }
-  .chain { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:10px 0 4px; }
+  .chain { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin:10px 0 4px; }
   .chain div { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--teal); border-radius:8px; padding:9px 10px; font-size:13px; color:var(--muted); }
   .chain b { display:block; color:var(--ink); font-size:14px; margin-bottom:2px; }
   .app { display:grid; grid-template-columns:210px 1fr; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; min-height:600px; box-shadow:0 1px 3px rgba(20,33,61,.06); }
@@ -76,10 +79,12 @@
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header><div class="wrap"><div class="row"><div>
   <div class="name">Open<span>Lab</span>AI</div>
   <p>Open-source software that lets a scientist describe laboratory robot work in plain language, checks it in code, and waits for a named person to approve the exact commands before anything moves.</p>
-</div></header>
+  </div>
+  <div class="toplinks"><a class="on" href="index.html">Planner</a><a href="simulator.html">Deck simulator</a></div>
+</div></div></header>
 
 <div class="wrap">
   <div class="label">This planner runs in your browser. It calculates and checks one procedure, shows every planned move, and writes a protocol file and a run record. It does not control a robot.</div>
@@ -88,10 +93,11 @@
   <div class="chain">
     <div><b>1. Request</b>A scientist describes the work.</div>
     <div><b>2. Assistant</b>Picks a released procedure and fills in its parameters.</div>
-    <div><b>3. Checks</b>Code calculates volumes and simulates the run.</div>
-    <div><b>4. Approval</b>A named person approves the exact commands.</div>
-    <div><b>5. Driver</b>One open interface to each instrument.</div>
-    <div><b>6. Record</b>Who, what, which version, every step.</div>
+    <div><b>3. Checks</b>Code calculates volumes and checks stock and tips.</div>
+    <div><b>4. Simulation</b>Every movement is run on a <a href="simulator.html">model of the deck</a> first.</div>
+    <div><b>5. Approval</b>A named person approves the exact commands.</div>
+    <div><b>6. Driver</b>One open interface to each instrument.</div>
+    <div><b>7. Record</b>Who, what, which version, every step.</div>
   </div>
 
   <h2>Plan a serial dilution</h2>
@@ -214,12 +220,13 @@
     <table>
       <tr><th>Part</th><th>Evidence level</th><th>What that means</th></tr>
       <tr><td>Opentrons OT-2 connector</td><td><span class="ev h">Run on hardware, in part</span></td><td>On November 20, 2026 a protocol upload, run status, homing, start, pause, resume, stop and one pipette movement ran on a physical OT-2. Reading the deck failed. No liquid was moved.</td></tr>
-      <tr><td>Hamilton STAR family, through PyLabRobot</td><td><span class="ev">Simulated</span></td><td>Plans are simulated with tips and volumes tracked. Not run on an instrument.</td></tr>
+      <tr><td>Hamilton STAR family, through PyLabRobot</td><td><span class="ev">Simulated</span></td><td>Generated protocol files are dry-run on PyLabRobot's logging backend, which records each command. Tips and volumes are not tracked in that dry run. Not run on an instrument.</td></tr>
       <tr><td>Beckman Biomek</td><td><span class="ev f">File generated</span></td><td>Generates method files for a person to run. Never connected to an instrument.</td></tr>
       <tr><td>Cellario scheduler and laboratory database</td><td><span class="ev">Mock only</span></td><td>Tested against mock systems only.</td></tr>
       <tr><td>Nine benchtop devices</td><td><span class="ev">Simulated</span></td><td>Plate readers, sealer, peeler, centrifuge, incubator, thermocycler, barcode reader and plate hotel exist as simulations.</td></tr>
-      <tr><td>Approval step, run records, automated tests</td><td><span class="ev h">In the code</span></td><td>A run cannot start without approval, each run is recorded, and nine automated test suites run on every change.</td></tr>
+      <tr><td>Approval step, run records, automated tests</td><td><span class="ev h">In the code</span></td><td>A run cannot start without approval, each run is recorded, and automated test suites run on every change.</td></tr>
       <tr><td>The planner on this page</td><td><span class="ev">Simulated</span></td><td>Plans and checks one procedure in the browser and writes an Opentrons protocol file. Files written for two sets of values pass the Opentrons simulator (see the examples folder). No file from this page has been run on a robot.</td></tr>
+      <tr><td>The <a href="simulator.html">deck simulator</a></td><td><span class="ev">Simulated</span></td><td>Checks a planned plate move on a model of a Hamilton STARlet deck for collisions, broken rules and moves the gripper cannot make. Deck and labware sizes come from PyLabRobot; the gripper dimensions are assumed. Not compared with an instrument, and not yet a required step in the Hamilton connector.</td></tr>
       <tr><td>Library of released procedures, shared team workspace</td><td><span class="ev f">Not built</span></td><td>Planned work.</td></tr>
     </table>
   </div>

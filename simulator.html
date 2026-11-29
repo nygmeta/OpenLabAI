@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLabAI deck simulator: check a plate move before the robot</title>
+<style>
+  :root { --ink:#14213d; --muted:#5b6577; --line:#d8dee6; --bg:#f6f7f9; --card:#ffffff; --teal:#0f766e; --teal-soft:#e3f3f1; --amber:#b45309; --amber-soft:#fdf1df; --navy:#1d3557; --ok:#15803d; --bad:#b91c1c; --bad-soft:#fdeaea; --slate-soft:#e8ecf2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  a { color:var(--teal); }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+  header { background:var(--navy); color:#fff; padding:22px 0 20px; }
+  header .row { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+  header .name { font-size:26px; font-weight:700; letter-spacing:.01em; }
+  header .name span { color:#7dd3c8; }
+  header p { margin:6px 0 0; max-width:780px; color:#dbe4f0; }
+  .toplinks a { color:#dbe4f0; text-decoration:none; font-size:14px; padding:6px 12px; border-radius:20px; border:1px solid #47607f; margin-left:6px; white-space:nowrap; }
+  .toplinks a.on { background:#fff; color:var(--navy); border-color:#fff; font-weight:600; }
+  .label { background:#eef3f8; border:1px solid #c9d6e4; color:#27405f; border-radius:8px; padding:9px 13px; margin:16px 0 14px; font-size:14px; }
+  h2 { font-size:19px; margin:26px 0 8px; }
+  .lead { color:var(--muted); margin:0 0 12px; font-size:14px; max-width:860px; }
+  .app { display:grid; grid-template-columns:1.62fr 1fr; gap:0; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(20,33,61,.06); }
+  .view { padding:14px 14px 12px; border-right:1px solid var(--line); min-width:0; }
+  .side { padding:14px 16px 14px; min-width:0; }
+  .scene { background:#f8fafc; border:1px solid var(--line); border-radius:10px; position:relative; touch-action:none; cursor:grab; }
+  .scene canvas { display:block; width:100%; height:470px; border-radius:10px; }
+  .scene .hint { position:absolute; right:10px; top:8px; font-size:11.5px; color:var(--muted); background:rgba(255,255,255,.8); padding:2px 8px; border-radius:20px; }
+  .views { position:absolute; left:10px; top:8px; display:flex; gap:4px; }
+  .views button { border:1px solid var(--line); background:rgba(255,255,255,.9); border-radius:20px; padding:2px 10px; font:12px system-ui, sans-serif; color:var(--ink); cursor:pointer; }
+  .tl { display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .play { border:0; background:var(--teal); color:#fff; font:600 13px system-ui, sans-serif; border-radius:8px; padding:8px 14px; cursor:pointer; white-space:nowrap; min-width:74px; }
+  .play[disabled] { opacity:.4; cursor:not-allowed; }
+  .tl input[type=range] { flex:1; accent-color:var(--teal); }
+  .tl .ph { font-size:12.5px; color:var(--muted); min-width:150px; text-align:right; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:9px; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; border:1px solid rgba(20,33,61,.25); }
+  .t { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .chips button { border:1px solid var(--line); background:#fff; border-radius:20px; padding:4px 11px; font:12.5px system-ui, sans-serif; color:var(--ink); cursor:pointer; }
+  .chips button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .form label { display:grid; grid-template-columns:118px 1fr; gap:8px; align-items:center; padding:5px 0; border-bottom:1px solid #edf0f4; font-size:13.5px; color:var(--muted); }
+  .form select, .form input { width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; color:var(--ink); background:#fff; }
+  .form .un { display:grid; grid-template-columns:1fr 34px; gap:6px; align-items:center; } .form .un span { color:var(--teal); font-weight:600; font-size:13px; }
+  .small { font-size:12.5px; color:var(--muted); }
+  .btn { display:inline-block; border:0; background:var(--teal); color:#fff; border-radius:8px; padding:9px 14px; font:600 13.5px system-ui, sans-serif; cursor:pointer; margin:10px 6px 0 0; }
+  .btn.s { background:var(--navy); } .btn.g { background:#fff; color:var(--ink); border:1px solid var(--line); font-weight:500; }
+  .btn[disabled] { opacity:.4; cursor:not-allowed; }
+  .verdict { border-radius:8px; padding:10px 12px; margin:12px 0 8px; font-size:13.5px; background:var(--slate-soft); color:#3b4a63; }
+  .verdict b { display:block; font-size:14.5px; margin-bottom:2px; }
+  .verdict.pass { background:var(--teal-soft); color:#0b5c56; }
+  .verdict.collision { background:var(--bad-soft); color:var(--bad); }
+  .verdict.rule { background:var(--amber-soft); color:#8a4307; }
+  .verdict.not_possible, .verdict.input { background:#e6eaf3; color:#27365a; }
+  .checks { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+  .check { display:grid; grid-template-columns:20px 1fr; gap:8px; padding:4px 0; font-size:13px; border-bottom:1px solid #f0f2f5; }
+  .check .m { width:18px; height:18px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:11px; font-weight:700; background:var(--ok); margin-top:1px; }
+  .check.fail .m { background:var(--bad); } .check.skipped .m { background:#c3cad5; } .check.skipped { color:#9aa3b2; }
+  .check small { display:block; color:var(--muted); font-size:12px; } .check.skipped small { color:#b3bac6; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:6px 14px 12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); padding:6px 8px; border-bottom:1px solid var(--line); }
+  td { padding:6px 8px; border-bottom:1px solid #edf0f4; vertical-align:top; }
+  .ev { display:inline-block; font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:20px; background:#e8ecf2; color:#3b4a63; white-space:nowrap; }
+  .ev.pass { background:var(--teal-soft); color:var(--teal); } .ev.collision { background:var(--bad-soft); color:var(--bad); } .ev.rule { background:var(--amber-soft); color:var(--amber); }
+  .src { color:var(--teal); font-weight:600; white-space:nowrap; } .src.a { color:var(--amber); }
+  footer { color:var(--muted); font-size:13px; padding:22px 0 34px; }
+  @media (max-width:900px) { .app, .two, .checks { grid-template-columns:1fr; } .view { border-right:0; border-bottom:1px solid var(--line); } .scene canvas { height:330px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="row">
+  <div>
+    <div class="name">Open<span>Lab</span>AI</div>
+    <p>Deck simulator. Before a robot moves a plate, the planned move is run on a model of the deck. A move that would collide, break a rule or ask for something the gripper cannot do is refused, with the reason.</p>
+  </div>
+  <div class="toplinks"><a href="index.html">Planner</a><a class="on" href="simulator.html">Deck simulator</a></div>
+</div></div></header>
+
+<div class="wrap">
+  <div class="label">This simulator runs in your browser on a model of a Hamilton STARlet deck. It is not Hamilton software, it is not connected to an instrument, and its answers have not been compared with one.</div>
+
+  <h2>Check one plate move</h2>
+  <p class="lead">Choose a plate, a destination, a gripper and how the plate is gripped, then check the move. Drag the picture to turn the deck.</p>
+  <div class="chips" id="examples"><span class="t" style="margin:5px 4px 0 0">Examples</span></div>
+
+  <div class="app">
+    <div class="view">
+      <div class="scene" id="scene">
+        <canvas id="cv"></canvas>
+        <div class="views"><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="side">Side</button></div>
+        <div class="hint">drag to turn</div>
+      </div>
+      <div class="tl">
+        <button class="play" id="play" disabled>Play</button>
+        <input type="range" id="time" min="0" max="1000" value="0" disabled>
+        <span class="ph" id="phase">Not checked yet</span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#ffffff"></i>plate</span>
+        <span><i style="background:#bfe1dc"></i>tip rack</span>
+        <span><i style="background:#f1dcb8"></i>reader tray (example device)</span>
+        <span><i style="background:#1d3557"></i>gripper</span>
+        <span><i style="background:#f3a6a6"></i>what would be hit</span>
+      </div>
+      <div class="t" style="margin:14px 0 4px">The nine checks, in the order a move meets them</div>
+      <div id="checks" class="checks"></div>
+    </div>
+
+    <div class="side">
+      <div class="t">The move</div>
+      <div class="form">
+        <label>Plate <select id="f_plate"></select></label>
+        <label>Destination <select id="f_to"></select></label>
+        <label>Gripper <select id="f_arm">
+          <option value="iswap">Rotating plate gripper</option>
+          <option value="core">CO-RE gripper (cannot turn a plate)</option></select></label>
+        <label>Pick up from <select id="f_pick"></select></label>
+        <label>Set down from <select id="f_drop"></select></label>
+        <label>Travel height <span class="un"><input id="f_h" type="number" step="1" value="280"><span>mm</span></span></label>
+      </div>
+      <p class="small" id="griphelp" style="margin:6px 0 0"></p>
+      <button class="btn" id="check">Check this move</button>
+      <button class="btn s" id="apply" disabled>Apply it to the deck</button>
+      <button class="btn g" id="reset">Reset the deck</button>
+      <div class="verdict" id="verdict"><b>Not checked yet</b>Press "Check this move".</div>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:22px">
+    <div>
+      <h2 style="margin-top:0">Attempts</h2>
+      <div class="card">
+        <table><thead><tr><th>#</th><th>Move</th><th>Result</th></tr></thead><tbody id="log"><tr><td colspan="3" class="small">No move checked yet.</td></tr></tbody></table>
+        <button class="btn g" id="dl" disabled>Download the log</button>
+        <button class="btn g" id="clear" disabled>Clear</button>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-top:0">What the model is made of</h2>
+      <div class="card">
+        <table><thead><tr><th>Part of the model</th><th>Where the numbers come from</th></tr></thead><tbody id="model"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <h2>What this does and does not show</h2>
+  <div class="card" style="padding-top:10px">
+    <table><tbody>
+      <tr><td style="width:24%"><b>Tested</b></td><td>The page and the Python engine in the repository (<code>simulator/deck_sim.py</code>) are run against the same 29 cases and give the same answers. Where a move passes, the plate ends at the position and rotation that PyLabRobot's own records give for the same move.</td></tr>
+      <tr><td><b>Not tested</b></td><td>No answer has been compared with a physical instrument. PyLabRobot does not check for collisions, so the collision answers rest on this model alone.</td></tr>
+      <tr><td><b>Not in the model</b></td><td>The arm above the hand, the pipetting channels, lids, stacked plates, speed, a plate slipping in the gripper, and the true shape of the carriers. A pass here means the move passed this model.</td></tr>
+      <tr><td><b>Not connected yet</b></td><td>The simulator is a separate tool. It is not yet a required step in OpenLabAI's Hamilton connector.</td></tr>
+    </tbody></table>
+  </div>
+
+  <footer>OpenLabAI is open source under the MIT license. Code: <a href="https://github.com/nygmeta/OpenLabAI">github.com/nygmeta/OpenLabAI</a>. Deck and labware sizes: <a href="https://github.com/PyLabRobot/pylabrobot">PyLabRobot</a>. Hamilton, STARlet and CO-RE are names of Hamilton Company, used here only to say which instrument the model describes.</footer>
+</div>
+
+<script src="example_starlet_deck.js"></script>
+<script src="deck_sim.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SIM = window.OpenLabAISim, DECK = window.OPENLABAI_EXAMPLE_DECK;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = SIM.newState(DECK), result = null, lastMove = null, attempts = [];
+  var cam = { az: -0.42, el: 0.66 }, T = 0, TMAX = 1, playing = false, raf = 0;
+
+  var EXAMPLES = [
+    ["Tray, default grip", { plate: "dilution_plate", to: "tray_1", arm: "iswap", pick: "front", drop: "front", h: 280 }],
+    ["Tray, turned on the way", { plate: "dilution_plate", to: "tray_1", arm: "iswap", pick: "front", drop: "left", h: 280 }],
+    ["Tray, long-side grip, low", { plate: "dilution_plate", to: "tray_1", arm: "iswap", pick: "left", drop: "left", h: 235 }],
+    ["Tray, long-side grip", { plate: "dilution_plate", to: "tray_1", arm: "iswap", pick: "left", drop: "left", h: 280 }],
+    ["Portrait site, no turn", { plate: "dilution_plate", to: "portrait_2", arm: "iswap", pick: "front", drop: "front", h: 280 }],
+    ["Portrait site, CO-RE gripper", { plate: "dilution_plate", to: "portrait_2", arm: "core", pick: "front", drop: "right", h: 280 }],
+    ["Portrait site, turned", { plate: "dilution_plate", to: "portrait_2", arm: "iswap", pick: "front", drop: "right", h: 280 }],
+    ["Site already taken", { plate: "dilution_plate", to: "plates_4", arm: "iswap", pick: "front", drop: "front", h: 280 }],
+    ["Above the height limit", { plate: "dilution_plate", to: "plates_3", arm: "iswap", pick: "front", drop: "front", h: 300 }]
+  ];
+  var CAT = { pass: "Passes", collision: "Refused: collision", rule: "Refused: a rule is broken",
+              not_possible: "Refused: not possible", input: "Refused: the move is not valid" };
+
+  function byId(list, id) { for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } } return null; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // ------------------------------------------------------------------ form
+  function fillSelects() {
+    var keepP = $("f_plate").value, keepT = $("f_to").value;
+    $("f_plate").innerHTML = DECK.plates.map(function (p) {
+      return '<option value="' + p.id + '">' + esc(p.label) + " (at " + esc(byId(DECK.sites, state.plates[p.id].site).label) + ")</option>";
+    }).join("");
+    $("f_to").innerHTML = DECK.sites.map(function (s) {
+      var holder = DECK.plates.filter(function (p) { return state.plates[p.id].site === s.id; })[0];
+      return '<option value="' + s.id + '">' + esc(s.label) + (holder ? " (holds " + esc(holder.label) + ")" : "") + "</option>";
+    }).join("");
+    if (keepP) { $("f_plate").value = keepP; }
+    if (keepT) { $("f_to").value = keepT; }
+  }
+  ["f_pick", "f_drop"].forEach(function (id) {
+    $(id).innerHTML = SIM.DIRECTIONS.map(function (d) { return '<option value="' + d + '">the ' + d + "</option>"; }).join("");
+  });
+  function readMove() {
+    var hv = $("f_h").value;
+    return { plate: $("f_plate").value, to: $("f_to").value, arm: $("f_arm").value,
+             pickup_direction: $("f_pick").value, drop_direction: $("f_drop").value,
+             traverse_height: hv === "" ? NaN : Number(hv) };
+  }
+  function setMove(m) {
+    $("f_plate").value = m.plate; $("f_to").value = m.to; $("f_arm").value = m.arm;
+    $("f_pick").value = m.pick; $("f_drop").value = m.drop; $("f_h").value = m.h;
+  }
+  function gripHelp() {
+    var m = readMove(), t;
+    if (m.arm === "core") {
+      t = "The CO-RE gripper always closes on the front and back sides of the plate and cannot turn it.";
+    } else {
+      var side = function (d) { return (d === "front" || d === "back") ? "left and right ends" : "front and back sides"; };
+      var turn = SIM.TURN[m.pickup_direction + ">" + m.drop_direction];
+      t = "At the pickup the fingers close on the " + side(m.pickup_direction) + " of the plate. " +
+          (turn === 0 ? "The plate is not turned on the way." : "The plate is turned " + turn + " degrees on the way.");
+    }
+    $("griphelp").textContent = t;
+  }
+  function unchecked() {
+    stop(); result = null; lastMove = null; T = 0; TMAX = 1;
+    $("verdict").className = "verdict"; $("verdict").innerHTML = '<b>Not checked yet</b>Press "Check this move".';
+    $("checks").innerHTML = SIM.CHECKS.map(function (c) {
+      return '<div class="check skipped"><div class="m">–</div><div>' + esc(c[1]) + "</div></div>";
+    }).join(""); $("apply").disabled = true; $("play").disabled = true; $("time").disabled = true;
+    $("time").value = 0; $("phase").textContent = "Not checked yet";
+    gripHelp(); draw();
+  }
+
+  // ------------------------------------------------------------------ check
+  function runCheck(record) {
+    var m = readMove();
+    result = SIM.checkMove(DECK, state, m); lastMove = m;
+    $("verdict").className = "verdict " + result.category;
+    $("verdict").innerHTML = "<b>" + CAT[result.category] + "</b>" + esc(result.message);
+    $("checks").innerHTML = result.checks.map(function (c) {
+      var mark = c.status === "pass" ? "✓" : (c.status === "fail" ? "✕" : "–");
+      return '<div class="check ' + c.status + '"><div class="m">' + mark + "</div><div>" + esc(c.label) +
+             (c.detail ? "<small>" + esc(c.detail) + "</small>" : (c.status === "skipped" ? "<small>not reached</small>" : "")) + "</div></div>";
+    }).join("");
+    $("apply").disabled = !result.ok;
+    TMAX = result.pose ? stopTime(result) : 1;
+    var can = !!result.pose;
+    $("play").disabled = !can; $("time").disabled = !can; $("play").textContent = "Play";
+    T = can ? TMAX : 0; $("time").value = Math.round(T * 1000);
+    if (record) {
+      attempts.push({ n: attempts.length + 1, move: m, ok: result.ok, code: result.code, category: result.category,
+                      message: result.message, numbers: result.numbers });
+      drawLog();
+    }
+    gripHelp(); phaseText(); draw();
+  }
+  function describe(m) {
+    var p = byId(DECK.plates, m.plate), s = byId(DECK.sites, m.to);
+    return (p ? p.label : m.plate) + " to " + (s ? s.label : m.to) + ", " + (m.arm === "core" ? "CO-RE gripper" : "rotating gripper") +
+           ", from the " + m.pickup_direction + " to the " + m.drop_direction + ", " + m.traverse_height + " mm";
+  }
+  function drawLog() {
+    $("log").innerHTML = attempts.length ? attempts.map(function (a) {
+      return "<tr><td>" + a.n + "</td><td>" + esc(describe(a.move)) + '</td><td><span class="ev ' + a.category + '">' +
+             esc(CAT[a.category]) + '</span><div class="small" style="margin-top:3px">' + esc(a.message) + "</div></td></tr>";
+    }).join("") : '<tr><td colspan="3" class="small">No move checked yet.</td></tr>';
+    $("dl").disabled = $("clear").disabled = !attempts.length;
+  }
+  function download() {
+    var doc = { tool: "OpenLabAI deck simulator", engine: SIM.VERSION, deck: DECK.name, pylabrobot_version: DECK.pylabrobot_version,
+                written: new Date().toISOString(),
+                note: "Results of a model. Not Hamilton software, not connected to an instrument, not compared with one.",
+                attempts: attempts };
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 1)], { type: "application/json" }));
+    a.download = "openlabai_deck_simulator_log.json"; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ------------------------------------------------------------------ animation
+  var PH = [[0, "Gripper comes down"], [0.12, "Fingers close"], [0.18, "Lift"], [0.32, "Travel"], [0.70, "Lower"], [0.84, "Fingers open"], [0.90, "Gripper leaves"]];
+  function carriedAt(res, s) {         // plate centre and angle at travel fraction s (0..1)
+    var p = res.pose, a = p.srcBox, b = p.dstBox, turn = res.turn > 180 ? res.turn - 360 : res.turn;
+    return { cx: (a[0] + a[3]) / 2 + ((b[0] + b[3]) / 2 - (a[0] + a[3]) / 2) * s,
+             cy: (a[1] + a[4]) / 2 + ((b[1] + b[4]) / 2 - (a[1] + a[4]) / 2) * s,
+             ang: (p.rotBefore + turn * s) * Math.PI / 180 };
+  }
+  function stopTime(res) {             // where the animation stops for a refused move
+    var st = res.pose.failStage;
+    if (!st) { return 1; }
+    if (st === "pickup") { return 0.12; }
+    if (st === "place" || st === "release") { return 0.84; }
+    var hit = null, plate = byId(DECK.plates, lastMove.plate), i, s, c, hx, hy, o;
+    DECK.solids.forEach(function (x) { if (x.id === res.hit) { hit = x.box; } });
+    DECK.plates.forEach(function (x) { if (x.id === res.hit) { hit = SIM.plateBox(DECK, state, x.id); } });
+    for (i = 0; i <= 200 && hit; i++) {
+      s = i / 200; c = carriedAt(res, s);
+      hx = (Math.abs(Math.cos(c.ang)) * plate.size[0] + Math.abs(Math.sin(c.ang)) * plate.size[1]) / 2;
+      hy = (Math.abs(Math.sin(c.ang)) * plate.size[0] + Math.abs(Math.cos(c.ang)) * plate.size[1]) / 2;
+      o = c.cx - hx < hit[3] && hit[0] < c.cx + hx && c.cy - hy < hit[4] && hit[1] < c.cy + hy;
+      if (o) { return 0.32 + 0.38 * Math.min(1, s + 0.06); }
+    }
+    return 0.32 + 0.38 * 0.5;
+  }
+  function phaseText() {
+    if (!result) { $("phase").textContent = "Not checked yet"; return; }
+    if (!result.pose) { $("phase").textContent = "Refused before any movement"; return; }
+    var name = PH[0][1];
+    PH.forEach(function (p) { if (T >= p[0] - 1e-9) { name = p[1]; } });
+    if (!result.ok && T >= TMAX - 1e-6) { name = "Stopped here"; }
+    if (result.ok && T >= 1 - 1e-6) { name = "Done"; }
+    $("phase").textContent = name;
+  }
+  function tick() {
+    T += 0.0045; if (T >= TMAX) { T = TMAX; stop(); }
+    $("time").value = Math.round(T * 1000); phaseText(); draw();
+    if (playing) { raf = requestAnimationFrame(tick); }
+  }
+  function stop() { playing = false; cancelAnimationFrame(raf); $("play").textContent = "Play"; }
+  function play() {
+    if (!result || !result.pose) { return; }
+    if (playing) { stop(); return; }
+    if (T >= TMAX - 1e-6) { T = 0; }
+    playing = true; $("play").textContent = "Pause"; raf = requestAnimationFrame(tick);
+  }
+
+  // What is where at time T: the moving plate and the gripper.
+  function moving() {
+    if (!result || !result.pose) { return null; }
+    var p = result.pose, plate = byId(DECK.plates, lastMove.plate), M = DECK.model;
+    var ph = plate.size[2], zt = p.traverse + M.pickup_from_top - ph, zs = p.srcBox[2], zd = p.dstBox[2];
+    var lerp = function (a, b, s) { return a + (b - a) * Math.max(0, Math.min(1, s)); };
+    var t = T, pl, gr, open = 0, show = true;
+    var s0 = carriedAt(result, 0), s1 = carriedAt(result, 1);
+    if (t < 0.12) { pl = { c: s0, z: zs }; gr = { c: s0, z: lerp(zt, zs, t / 0.12) }; open = 1; }
+    else if (t < 0.18) { pl = { c: s0, z: zs }; gr = { c: s0, z: zs }; open = 1 - (t - 0.12) / 0.06; }
+    else if (t < 0.32) { pl = { c: s0, z: lerp(zs, zt, (t - 0.18) / 0.14) }; gr = pl; }
+    else if (t < 0.70) { pl = { c: carriedAt(result, (t - 0.32) / 0.38), z: zt }; gr = pl; }
+    else if (t < 0.84) { pl = { c: s1, z: lerp(zt, zd, (t - 0.70) / 0.14) }; gr = pl; }
+    else if (t < 0.90) { pl = { c: s1, z: zd }; gr = pl; open = (t - 0.84) / 0.06; }
+    else { pl = { c: s1, z: zd }; gr = { c: s1, z: lerp(zd, zt, (t - 0.90) / 0.10) }; open = 1; }
+    if (!result.ok && T >= TMAX - 1e-6 && (p.failStage === "pickup")) { open = 0; }
+    // the hand keeps its hold on the plate, so it turns with it
+    var handAng = gr.c.ang - s0.ang + (p.axisPick === "x" ? 0 : Math.PI / 2);
+    var span = (p.axisPick === "x" ? SIM.footprint(plate, p.rotBefore)[0] : SIM.footprint(plate, p.rotBefore)[1]);
+    return { plate: plate, cx: pl.c.cx, cy: pl.c.cy, z0: pl.z, ang: pl.c.ang,
+             grip: { cx: gr.c.cx, cy: gr.c.cy, z0: gr.z, ang: handAng, span: span, open: open, h: ph, show: show } };
+  }
+
+  // ------------------------------------------------------------------ drawing
+  var cv = $("cv"), ctx = cv.getContext("2d"), W = 0, H = 0, S = 1, OX = 0, OY = 0, C = [450, 310, 170];
+  function size() {
+    var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function raw(p) {
+    var dx = p[0] - C[0], dy = p[1] - C[1], dz = p[2] - C[2], ca = Math.cos(cam.az), sa = Math.sin(cam.az);
+    var xr = dx * ca - dy * sa, yr = dx * sa + dy * ca, se = Math.sin(cam.el), ce = Math.cos(cam.el);
+    return [xr, -(yr * se + dz * ce), -yr * ce + dz * se];
+  }
+  function P(p) { var q = raw(p); return [OX + q[0] * S, OY + q[1] * S, q[2]]; }
+  function fit() {
+    var xs = [80, 822], ys = [10, 582], zs = [100, 292], minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+    xs.forEach(function (x) { ys.forEach(function (y) { zs.forEach(function (z) {
+      var q = raw([x, y, z]); minx = Math.min(minx, q[0]); maxx = Math.max(maxx, q[0]); miny = Math.min(miny, q[1]); maxy = Math.max(maxy, q[1]);
+    }); }); });
+    S = Math.min((W - 24) / (maxx - minx), (H - 50) / (maxy - miny));
+    OX = W / 2 - (minx + maxx) / 2 * S; OY = H / 2 + 8 - (miny + maxy) / 2 * S;
+  }
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    var k = function (v) { return Math.max(0, Math.min(255, Math.round(v * f))); };
+    return "rgb(" + k(r) + "," + k(g) + "," + k(b) + ")";
+  }
+  function poly(pts, fill, stroke, lw, dash) {
+    ctx.beginPath(); pts.forEach(function (p, i) { if (i) { ctx.lineTo(p[0], p[1]); } else { ctx.moveTo(p[0], p[1]); } }); ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.setLineDash(dash || []); ctx.lineWidth = lw || 1; ctx.strokeStyle = stroke; ctx.stroke(); ctx.setLineDash([]); }
+  }
+  // A box that may be turned about the vertical axis: centre, half sizes, bottom, top, angle.
+  function corners(cx, cy, hx, hy, ang) {
+    var c = Math.cos(ang), s = Math.sin(ang);
+    return [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]].map(function (q) { return [cx + q[0] * c - q[1] * s, cy + q[0] * s + q[1] * c]; });
+  }
+  function prism(cx, cy, hx, hy, z0, z1, ang, color, edge, alpha) {
+    var cs = corners(cx, cy, hx, hy, ang), ce = Math.cos(cam.el), vx = -Math.sin(cam.az) * ce, vy = -Math.cos(cam.az) * ce, i;
+    var normals = [[0, -1], [1, 0], [0, 1], [-1, 0]].map(function (n) {
+      return [n[0] * Math.cos(ang) - n[1] * Math.sin(ang), n[0] * Math.sin(ang) + n[1] * Math.cos(ang)];
+    });
+    ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+    for (i = 0; i < 4; i++) {
+      var n = normals[i]; if (n[0] * vx + n[1] * vy <= 0) { continue; }
+      var a = cs[i], b = cs[(i + 1) % 4], light = 0.74 + 0.14 * Math.max(0, n[0] * 0.5 - n[1] * 0.86);
+      poly([P([a[0], a[1], z0]), P([b[0], b[1], z0]), P([b[0], b[1], z1]), P([a[0], a[1], z1])], shade(color, light), edge, 0.8);
+    }
+    poly(cs.map(function (q) { return P([q[0], q[1], z1]); }), color, edge, 0.8);
+    ctx.globalAlpha = 1;
+    return cs;
+  }
+  function dots(cx, cy, hx, hy, z, ang, cols, rows, rad, color) {
+    if (rad * S < 1.1) { return; }
+    var c = Math.cos(ang), s = Math.sin(ang), se = Math.sin(cam.el), i, j;
+    ctx.fillStyle = color;
+    for (i = 0; i < cols; i++) { for (j = 0; j < rows; j++) {
+      var lx = -hx + (2 * hx) * (i + 0.5 + 0.55) / (cols + 1.1), ly = -hy + (2 * hy) * (j + 0.5 + 0.55) / (rows + 1.1);
+      var p = P([cx + lx * c - ly * s, cy + lx * s + ly * c, z]);
+      ctx.beginPath(); ctx.ellipse(p[0], p[1], rad * S, Math.max(0.6, rad * S * se), 0, 0, 6.2832); ctx.fill();
+    } }
+  }
+  function behind(a, b) {              // true if box a cannot hide box b
+    var ce = Math.cos(cam.el), v = [-Math.sin(cam.az) * ce, -Math.cos(cam.az) * ce, Math.sin(cam.el)], k;
+    for (k = 0; k < 3; k++) {
+      if (v[k] > 1e-6 && a[k + 3] <= b[k] + 0.01) { return true; }
+      if (v[k] < -1e-6 && a[k] >= b[k + 3] - 0.01) { return true; }
+    }
+    return false;
+  }
+  function depth(b) { return raw([(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2])[2]; }
+  function ordered(items) {
+    var left = items.slice(), out = [];
+    while (left.length) {
+      var pick = -1, i, j;
+      for (i = 0; i < left.length && pick < 0; i++) {
+        var free = true;
+        for (j = 0; j < left.length && free; j++) {
+          if (i !== j && behind(left[j].box, left[i].box) && !behind(left[i].box, left[j].box)) { free = false; }
+        }
+        if (free) { pick = i; }
+      }
+      if (pick < 0) { pick = 0; for (i = 1; i < left.length; i++) { if (depth(left[i].box) < depth(left[pick].box)) { pick = i; } } }
+      out.push(left.splice(pick, 1)[0]);
+    }
+    return out;
+  }
+  function label(text, p, color, bg) {
+    ctx.font = "600 11px system-ui, sans-serif"; var w = ctx.measureText(text).width + 12;
+    ctx.fillStyle = bg || "rgba(255,255,255,.92)"; ctx.strokeStyle = color; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(p[0] - w / 2, p[1] - 9, w, 18, 9); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, p[0], p[1] + 0.5);
+  }
+  var KIND = { carrier: "#d5dbe4", tiprack: "#bfe1dc", device: "#f1dcb8", fixture: "#c6cbd3" };
+
+  function draw() {
+    if (!W) { return; }
+    fit(); ctx.clearRect(0, 0, W, H);
+    var D = DECK.deck, z = D.surface_z, i, mv = moving(), m = lastMove || readMove();
+    var hit = result && !result.ok ? result.hit : null, hitColor = result && result.category === "rule" ? "#f6c98b" : "#f3a6a6";
+    // deck plate and rails
+    var x0 = D.rail1_x - 22, x1 = D.rail1_x + 32 * D.rail_pitch + 4, y0 = 40, y1 = 585;
+    poly([P([x0, y0, z]), P([x1, y0, z]), P([x1, y1, z]), P([x0, y1, z])], "#eceff4", "#b9c2ce", 1);
+    ctx.strokeStyle = "#d3d9e2"; ctx.lineWidth = 1;
+    for (i = 0; i <= 32; i++) {
+      var a = P([D.rail1_x + i * D.rail_pitch, 63, z]), b = P([D.rail1_x + i * D.rail_pitch, 560, z]);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    // things on the deck
+    var items = [];
+    DECK.solids.forEach(function (s) {
+      items.push({ box: s.box, draw: function () {
+        var bx = s.box, col = s.id === hit ? hitColor : KIND[s.kind], edge = s.id === hit ? "#b91c1c" : "rgba(20,33,61,.35)";
+        prism((bx[0] + bx[3]) / 2, (bx[1] + bx[4]) / 2, (bx[3] - bx[0]) / 2, (bx[4] - bx[1]) / 2, bx[2], bx[5], 0, col, edge);
+        if (s.kind === "tiprack") { dots((bx[0] + bx[3]) / 2, (bx[1] + bx[4]) / 2, (bx[3] - bx[0]) / 2, (bx[4] - bx[1]) / 2, bx[5], 0, 12, 8, 2.3, s.id === hit ? "#b91c1c" : "#4d8f88"); }
+        DECK.sites.forEach(function (site) {
+          if (site.carrier !== s.id && site.carrier + "_carrier" !== s.id) { return; }
+          var target = result ? lastMove.to : m.to, on = site.id === target;
+          var q = [[site.x, site.y], [site.x + site.size[0], site.y], [site.x + site.size[0], site.y + site.size[1]], [site.x, site.y + site.size[1]]]
+            .map(function (c) { return P([c[0], c[1], bx[5] + 0.2]); });
+          poly(q, on ? "rgba(15,118,110,.14)" : "rgba(255,255,255,.55)", on ? "#0f766e" : "rgba(20,33,61,.3)", on ? 2 : 1, on ? [5, 3] : []);
+          var mid = P([site.x + site.size[0] / 2, site.y + site.size[1] / 2, bx[5] + 0.2]);
+          ctx.fillStyle = on ? "#0f766e" : "#8b95a6"; ctx.font = "600 11px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(site.id === "tray_1" ? "tray" : site.id.split("_").pop(), mid[0], mid[1]);
+        });
+      } });
+    });
+    DECK.plates.forEach(function (p) {
+      if (mv && p.id === mv.plate.id) { return; }
+      var bx = SIM.plateBox(DECK, state, p.id), rot = state.plates[p.id].rot * Math.PI / 180;
+      items.push({ box: bx, draw: function () { drawPlate(p, (bx[0] + bx[3]) / 2, (bx[1] + bx[4]) / 2, bx[2], rot, p.id === hit ? hitColor : null,
+                                                        p.id === m.plate); } });
+    });
+    if (mv) {
+      var f = [Math.abs(Math.cos(mv.ang)) * mv.plate.size[0] + Math.abs(Math.sin(mv.ang)) * mv.plate.size[1],
+               Math.abs(Math.sin(mv.ang)) * mv.plate.size[0] + Math.abs(Math.cos(mv.ang)) * mv.plate.size[1]];
+      var g = mv.grip, zl = Math.min(mv.z0, g.z0) - 2, zh = Math.max(mv.z0, g.z0) + mv.plate.size[2] + DECK.model.hand_height + 2, pad = 12;
+      items.push({ box: [Math.min(mv.cx, g.cx) - f[0] / 2 - pad, Math.min(mv.cy, g.cy) - f[1] / 2 - pad, zl,
+                         Math.max(mv.cx, g.cx) + f[0] / 2 + pad, Math.max(mv.cy, g.cy) + f[1] / 2 + pad, zh],
+        draw: function () {
+          var bad = !result.ok && T >= TMAX - 1e-6;
+          drawPlate(mv.plate, mv.cx, mv.cy, mv.z0, mv.ang, bad ? (result.category === "rule" ? "#fbe3bf" : "#fbd0d0") : "#dff3f0", true);
+          drawGripper(g, bad && result.category === "collision");
+        } });
+    }
+    ordered(items).forEach(function (it) { it.draw(); });
+
+    // a plate that would arrive the wrong way round: show where it would land
+    if (result && result.code === "E_ORIENTATION") {
+      var plate = byId(DECK.plates, lastMove.plate), site = byId(DECK.sites, lastMove.to);
+      var ft = SIM.footprint(plate, (state.plates[plate.id].rot + result.turn) % 360), zz = site.z + 1;
+      var cx = site.x + site.size[0] / 2, cy = site.y + site.size[1] / 2;
+      poly([[cx - ft[0] / 2, cy - ft[1] / 2], [cx + ft[0] / 2, cy - ft[1] / 2], [cx + ft[0] / 2, cy + ft[1] / 2], [cx - ft[0] / 2, cy + ft[1] / 2]]
+        .map(function (c) { return P([c[0], c[1], zz]); }), "rgba(180,83,9,.16)", "#b45309", 2, [6, 4]);
+      label("would arrive like this", P([cx, cy, zz + 22]), "#b45309");
+    }
+    // names along the front of the deck
+    [["tips_1000_carrier", "1000 µL tips"], ["plates_carrier", "plates"], ["tips_300_carrier", "300 µL tips"], ["portrait_carrier", "portrait sites"], ["tray_base", "reader tray"]]
+      .forEach(function (n) {
+        var s = byId(DECK.solids, n[0]), back = Math.cos(cam.az) < 0;
+        var p = P([(s.box[0] + s.box[3]) / 2, back ? 600 : 26, z]);
+        ctx.fillStyle = "#5b6577"; ctx.font = "11.5px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(n[1], p[0], p[1] + 6);
+      });
+    if (result && !result.ok && result.hit) {
+      var hb = null; DECK.solids.forEach(function (s) { if (s.id === result.hit) { hb = s.box; } });
+      DECK.plates.forEach(function (p) { if (p.id === result.hit) { hb = SIM.plateBox(DECK, state, p.id); } });
+      if (hb) { label(result.category === "rule" ? "too close" : "collision", P([(hb[0] + hb[3]) / 2, (hb[1] + hb[4]) / 2, hb[5] + 46]),
+                      result.category === "rule" ? "#b45309" : "#b91c1c"); }
+    }
+  }
+  function drawPlate(p, cx, cy, z0, ang, tint, strong) {
+    var deep = p.size[2] > 30, col = tint || (deep ? "#e6ebf5" : "#ffffff");
+    prism(cx, cy, p.size[0] / 2, p.size[1] / 2, z0, z0 + p.size[2], ang, col, strong ? "#0f766e" : "rgba(20,33,61,.55)");
+    dots(cx, cy, p.size[0] / 2, p.size[1] / 2, z0 + p.size[2], ang, 12, 8, 2.9, deep ? "#9aa8c4" : "#b7c2d6");
+  }
+  function drawGripper(g, bad) {
+    var M = DECK.model, col = bad ? "#b91c1c" : "#1d3557", gap = M.open_extra / 2 + g.open * 7, t = M.finger_thickness, w = M.finger_width;
+    var top = g.z0 + g.h, zLow = top - M.pickup_from_top - M.finger_below_grip, zBar = top + 1, off = g.span / 2 + gap + t / 2;
+    var c = Math.cos(g.ang), s = Math.sin(g.ang), parts = [-1, 1].map(function (k) { return [g.cx + k * off * c, g.cy + k * off * s]; });
+    var order = (raw([parts[0][0], parts[0][1], 0])[2] < raw([parts[1][0], parts[1][1], 0])[2]) ? [0, 1] : [1, 0];
+    order.forEach(function (k) { prism(parts[k][0], parts[k][1], t / 2, w / 2, zLow, zBar, g.ang, col, "rgba(255,255,255,.5)"); });
+    prism(g.cx, g.cy, off + t / 2, w / 2, zBar, zBar + 14, g.ang, col, "rgba(255,255,255,.5)");
+    prism(g.cx, g.cy, 16, 16, zBar + 14, zBar + M.hand_height, g.ang, bad ? "#d14a4a" : "#31507c", "rgba(255,255,255,.5)");
+  }
+
+  // ------------------------------------------------------------------ model table
+  function modelTable() {
+    var M = DECK.model, L = DECK.limits, D = DECK.deck, v = "PyLabRobot " + DECK.pylabrobot_version;
+    var rows = [
+      ["Deck: " + D.size[0] + " x " + D.size[1] + " mm, " + D.rails + " rails " + D.rail_pitch + " mm apart", v],
+      ["Carriers and their sites, tip racks, both plate types: every size and position", v],
+      ["Travel height: " + L.traverse_default + " mm by default, accepted only below " + L.traverse_max_exclusive + " mm", v],
+      ["Which sides the fingers close on, and how a plate is turned between pickup and set-down", v],
+      ["Gripper opens " + M.open_extra + " mm wider than the plate and grips " + M.pickup_from_top + " mm below its top", v],
+      ["Fingers: " + M.finger_thickness + " mm thick, " + M.finger_width + " mm wide, reaching " + M.finger_below_grip + " mm below the grip", "assumed"],
+      ["Reader tray with two side walls (example device)", "illustrative"],
+      ["A carrier is one block, as wide as its sites and as tall as its site surface", "simplified"],
+      ["The plate may take any direct route inside the rectangle between the two sites", "simplified"],
+      ["A carried plate must pass at least " + M.clearance_margin + " mm above everything under its route", "OpenLabAI rule"]
+    ];
+    $("model").innerHTML = rows.map(function (r) {
+      return "<tr><td>" + esc(r[0]) + '</td><td class="src' + (r[1].indexOf("PyLabRobot") === 0 ? "" : " a") + '">' + esc(r[1]) + "</td></tr>";
+    }).join("");
+  }
+
+  // ------------------------------------------------------------------ wiring
+  $("examples").insertAdjacentHTML("beforeend", EXAMPLES.map(function (e, i) { return '<button data-i="' + i + '">' + esc(e[0]) + "</button>"; }).join(""));
+  $("examples").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) { return; }
+    setMove(EXAMPLES[+b.dataset.i][1]);
+    Array.prototype.forEach.call($("examples").querySelectorAll("button"), function (c) { c.classList.toggle("on", c === b); });
+    unchecked();
+  });
+  ["f_plate", "f_to", "f_arm", "f_pick", "f_drop", "f_h"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      Array.prototype.forEach.call($("examples").querySelectorAll("button"), function (c) { c.classList.remove("on"); });
+      unchecked();
+    });
+  });
+  $("check").addEventListener("click", function () { stop(); runCheck(true); if (result.pose) { T = 0; play(); } });
+  $("apply").addEventListener("click", function () {
+    if (!result || !result.ok) { return; }
+    state = SIM.applyMove(state, lastMove, result); fillSelects(); unchecked();
+  });
+  $("reset").addEventListener("click", function () { state = SIM.newState(DECK); fillSelects(); unchecked(); });
+  $("play").addEventListener("click", play);
+  $("time").addEventListener("input", function () { stop(); T = Math.min(TMAX, $("time").value / 1000); phaseText(); draw(); });
+  $("dl").addEventListener("click", download);
+  $("clear").addEventListener("click", function () { attempts = []; drawLog(); });
+  Array.prototype.forEach.call(document.querySelectorAll(".views button"), function (b) {
+    b.addEventListener("click", function () {
+      var v = { front: [-0.42, 0.66], top: [0, 1.5], side: [-1.25, 0.5] }[b.dataset.v]; cam.az = v[0]; cam.el = v[1]; draw();
+    });
+  });
+  var drag = null;
+  $("scene").addEventListener("pointerdown", function (e) { if (e.target.tagName === "BUTTON") { return; } drag = [e.clientX, e.clientY, cam.az, cam.el]; $("scene").setPointerCapture(e.pointerId); $("scene").style.cursor = "grabbing"; });
+  $("scene").addEventListener("pointermove", function (e) {
+    if (!drag) { return; }
+    cam.az = drag[2] - (e.clientX - drag[0]) * 0.008; cam.el = Math.max(0.2, Math.min(1.5, drag[3] + (e.clientY - drag[1]) * 0.006)); draw();
+  });
+  ["pointerup", "pointercancel"].forEach(function (n) { $("scene").addEventListener(n, function () { drag = null; $("scene").style.cursor = "grab"; }); });
+  window.addEventListener("resize", function () { size(); draw(); });
+
+  // Address parameters, so that a given move and moment can be opened directly:
+  // ?plate=&to=&arm=&pick=&drop=&h=&check=1&t=0.5&az=&el=   or   ?try=1,3,4 (examples to check in order)
+  function fromAddress() {
+    var q = new URLSearchParams(location.search), m = EXAMPLES[0][1], keys = { plate: 1, to: 1, arm: 1, pick: 1, drop: 1, h: 1 }, any = false, own = {};
+    Object.keys(m).forEach(function (k) { own[k] = m[k]; });
+    Object.keys(keys).forEach(function (k) { if (q.has(k)) { own[k] = k === "h" ? Number(q.get(k)) : q.get(k); any = true; } });
+    if (q.has("az")) { cam.az = Number(q.get("az")); }
+    if (q.has("el")) { cam.el = Number(q.get("el")); }
+    setMove(own); gripHelp();
+    if (q.has("try")) {
+      q.get("try").split(",").forEach(function (n) { var e = EXAMPLES[Number(n) - 1]; if (e) { setMove(e[1]); runCheck(true); } });
+    } else if (q.has("check") || any) { runCheck(q.has("check")); }
+    if (result && result.pose && q.has("t")) { T = Math.min(TMAX, Number(q.get("t"))); $("time").value = Math.round(T * 1000); phaseText(); }
+  }
+
+  fillSelects(); modelTable(); size(); fromAddress(); if (!result) { unchecked(); }
+})();
+</script>
+</body>
+</html>
