@@ -111,7 +111,8 @@ controls a robot.
   dimensions are assumed. It is not Hamilton software, and its answers have not
   been compared with an instrument.
 
-Their code is in pull request #4 and is not yet on the main branch.
+Their code is in `web/` (the two pages) and `simulator/` (the deck simulator in
+Python, with its tests).
 
 ## Safety and Control
 
