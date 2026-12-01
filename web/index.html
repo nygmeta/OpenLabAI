@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLabAI: laboratory automation with human approval</title>
+<style>
+  :root { --ink:#14213d; --muted:#5b6577; --line:#d8dee6; --bg:#f6f7f9; --card:#ffffff; --teal:#0f766e; --teal-soft:#e3f3f1; --amber:#b45309; --amber-soft:#fdf1df; --navy:#1d3557; --ok:#15803d; --bad:#b91c1c; --bad-soft:#fdeaea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  a { color:var(--teal); }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+  header { background:var(--navy); color:#fff; padding:26px 0 24px; }
+  header .name { font-size:26px; font-weight:700; letter-spacing:.01em; }
+  header .name span { color:#7dd3c8; }
+  header p { margin:6px 0 0; max-width:760px; color:#dbe4f0; }
+  header .row { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+  .toplinks a { color:#dbe4f0; text-decoration:none; font-size:14px; padding:6px 12px; border-radius:20px; border:1px solid #47607f; margin-left:6px; white-space:nowrap; }
+  .toplinks a.on { background:#fff; color:var(--navy); border-color:#fff; font-weight:600; }
+  .label { background:#eef3f8; border:1px solid #c9d6e4; color:#27405f; border-radius:8px; padding:9px 13px; margin:16px 0 14px; font-size:14px; }
+  h2 { font-size:19px; margin:26px 0 8px; }
+  .chain { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin:10px 0 4px; }
+  .chain div { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--teal); border-radius:8px; padding:9px 10px; font-size:13px; color:var(--muted); }
+  .chain b { display:block; color:var(--ink); font-size:14px; margin-bottom:2px; }
+  .app { display:grid; grid-template-columns:210px 1fr; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; min-height:600px; box-shadow:0 1px 3px rgba(20,33,61,.06); }
+  nav { background:#eef1f5; border-right:1px solid var(--line); padding:14px 10px; }
+  nav .t { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:2px 8px 8px; }
+  nav a { display:flex; gap:9px; align-items:center; padding:9px 10px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:14px; margin-bottom:3px; }
+  nav a i { font-style:normal; width:22px; height:22px; border-radius:50%; background:#fff; border:1px solid var(--line); display:grid; place-items:center; font-size:12px; font-weight:700; color:var(--muted); }
+  nav a.on { background:var(--teal); color:#fff; } nav a.on i { background:#fff; color:var(--teal); border-color:#fff; }
+  .pane { padding:18px 22px 22px; display:none; } .pane.on { display:block; }
+  .pane h3 { margin:0 0 3px; font-size:18px; } .pane .lead { color:var(--muted); margin:0 0 14px; font-size:14px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); padding:6px 8px; border-bottom:1px solid var(--line); }
+  td { padding:7px 8px; border-bottom:1px solid #edf0f4; vertical-align:top; }
+  td.u { color:var(--teal); font-weight:600; }
+  .form label { display:grid; grid-template-columns:1fr 92px 96px; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid #edf0f4; font-size:14px; }
+  .form input[type=number] { width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .form span.un { color:var(--teal); font-weight:600; font-size:13px; }
+  .plate { display:grid; grid-template-columns:22px repeat(12,1fr); gap:4px; max-width:520px; font-size:11px; color:var(--muted); align-items:center; text-align:center; }
+  .well { aspect-ratio:1; border-radius:50%; border:1px solid var(--line); background:#fff; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:10px; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:5px; vertical-align:-1px; border:1px solid var(--line); }
+  .check { display:grid; grid-template-columns:26px 1fr; gap:8px; padding:9px 10px; border:1px solid var(--line); border-radius:8px; margin-bottom:7px; font-size:14px; background:#fff; }
+  .check .m { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:13px; font-weight:700; background:var(--ok); }
+  .check.w { border-color:#e9c58c; background:var(--amber-soft); } .check.w .m { background:var(--amber); }
+  .check.f { border-color:#f0b4b4; background:var(--bad-soft); } .check.f .m { background:var(--bad); }
+  .check small { display:block; color:var(--muted); font-size:12.5px; }
+  .verdict { border-radius:8px; padding:9px 12px; font-weight:600; margin-bottom:10px; font-size:14px; background:var(--teal-soft); color:var(--teal); }
+  .verdict.f { background:var(--bad-soft); color:var(--bad); }
+  pre { background:#101a2e; color:#d6e2f5; border-radius:8px; padding:12px 14px; font:12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; margin:0; overflow:auto; max-height:380px; }
+  .btn { display:inline-block; border:0; background:var(--teal); color:#fff; border-radius:8px; padding:9px 15px; font:600 14px system-ui, sans-serif; cursor:pointer; margin:0 6px 8px 0; }
+  .btn[disabled] { opacity:.4; cursor:not-allowed; } .btn.s { background:var(--navy); }
+  .field { border:1px solid var(--line); border-radius:8px; padding:9px 11px; background:#fff; font-size:14px; margin-bottom:9px; } .field small { display:block; color:var(--muted); font-size:11.5px; }
+  .field input { width:100%; border:0; outline:0; font:inherit; padding:0; }
+  .step { display:grid; grid-template-columns:150px 1fr; gap:10px; padding:7px 0; border-bottom:1px solid #edf0f4; font-size:13.5px; } .step span:first-child { color:var(--muted); }
+  .ev { display:inline-block; font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:20px; background:#e8ecf2; color:#3b4a63; white-space:nowrap; } .ev.h { background:var(--teal-soft); color:var(--teal); } .ev.f { background:var(--amber-soft); color:var(--amber); }
+  .status { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:6px 14px 10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+  .chips button { border:1px solid var(--line); background:#fff; border-radius:20px; padding:5px 12px; font:13px system-ui, sans-serif; color:var(--ink); cursor:pointer; }
+  .chips button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .chips button small { opacity:.7; font-size:11px; margin-left:4px; }
+  .dk { display:grid; grid-template-columns:1.9fr 1fr; gap:14px; align-items:start; }
+  .tv { display:grid; grid-template-columns:1.75fr 1fr; gap:14px; align-items:start; }
+  .scene { background:#f8fafc; border:1px solid var(--line); border-radius:10px; }
+  .scene svg { display:block; width:100%; height:auto; }
+  .tl { display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .play { border:0; background:var(--teal); color:#fff; font:600 13px system-ui, sans-serif; border-radius:8px; padding:8px 14px; cursor:pointer; white-space:nowrap; }
+  .tl input[type=range] { flex:1; accent-color:var(--teal); }
+  .stepcard { border:1px solid var(--line); border-radius:10px; padding:11px 13px; background:#fff; }
+  .stepcard .n { font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .stepcard .d { font-size:15px; font-weight:600; margin:2px 0 8px; }
+  .tipbox { display:grid; grid-template-columns:54px 1fr; gap:10px; align-items:center; margin:4px 0 8px; }
+  .small { font-size:12.5px; color:var(--muted); }
+  details summary { cursor:pointer; }
+  footer { color:var(--muted); font-size:13px; padding:22px 0 34px; }
+  @media (max-width:820px) { .app { grid-template-columns:1fr; } nav { display:flex; flex-wrap:wrap; gap:4px; border-right:0; border-bottom:1px solid var(--line); } nav .t { width:100%; } .two, .chain, .dk, .tv { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="row"><div>
+  <div class="name">Open<span>Lab</span>AI</div>
+  <p>Open-source software that lets a scientist describe laboratory robot work in plain language, checks it in code, and waits for a named person to approve the exact commands before anything moves.</p>
+  </div>
+  <div class="toplinks"><a class="on" href="index.html">Planner</a><a href="simulator.html">Deck simulator</a></div>
+</div></div></header>
+
+<div class="wrap">
+  <div class="label">This planner runs in your browser. It calculates and checks one procedure, shows every planned move, and writes a protocol file and a run record. It does not control a robot.</div>
+
+  <h2>The rule: the AI model chooses and fills in; tested code calculates and executes</h2>
+  <div class="chain">
+    <div><b>1. Request</b>A scientist describes the work.</div>
+    <div><b>2. Assistant</b>Picks a released procedure and fills in its parameters.</div>
+    <div><b>3. Checks</b>Code calculates volumes and checks stock and tips.</div>
+    <div><b>4. Simulation</b>Every movement is run on a <a href="simulator.html">model of the deck</a> first.</div>
+    <div><b>5. Approval</b>A named person approves the exact commands.</div>
+    <div><b>6. Driver</b>One open interface to each instrument.</div>
+    <div><b>7. Record</b>Who, what, which version, every step.</div>
+  </div>
+
+  <h2>Plan a serial dilution</h2>
+  <div class="app">
+    <nav>
+      <div class="t">One run, seven steps</div>
+      <a href="#request" data-p="request"><i>1</i>Parameters</a>
+      <a href="#plate" data-p="plate"><i>2</i>Plate map</a>
+      <a href="#deck" data-p="deck"><i>3</i>Deck layout</a>
+      <a href="#checks" data-p="checks"><i>4</i>Checks</a>
+      <a href="#transfers" data-p="transfers"><i>5</i>Transfers</a>
+      <a href="#approval" data-p="approval"><i>6</i>Approval</a>
+      <a href="#record" data-p="record"><i>7</i>Run record</a>
+    </nav>
+    <div>
+      <section class="pane" id="request">
+        <h3>Parameters</h3>
+        <p class="lead">Set the parameters of the procedure. Every value has a unit, and code calculates every volume from them. In OpenLabAI the assistant fills these in from a plain-language request; on this page you set them yourself.</p>
+        <div class="two">
+          <div class="form">
+            <label>Dilution factor <input type="number" id="i_factor" min="1.1" max="20" step="0.5" value="2"> <span class="un">fold</span></label>
+            <label>Points <input type="number" id="i_points" min="2" max="11" step="1" value="8"> <span class="un">wells per row</span></label>
+            <label>Replicates <input type="number" id="i_reps" min="1" max="8" step="1" value="3"> <span class="un">rows</span></label>
+            <label>Final volume per well <input type="number" id="i_vol" min="10" max="300" step="10" value="100"> <span class="un">µL</span></label>
+            <label>Blank well in column 12 <input type="checkbox" id="i_blank" checked style="justify-self:start"> <span class="un">per row</span></label>
+            <p class="small" style="margin:10px 0 0">Procedure: Serial dilution, version 0.1, for an Opentrons OT-2 with a 300 µL single-channel pipette.</p>
+          </div>
+          <table id="calc"></table>
+        </div>
+      </section>
+
+      <section class="pane" id="plate">
+        <h3>Plate map</h3>
+        <p class="lead">The plate layout is drawn from the parameters, so the scientist can see every well before any liquid is planned.</p>
+        <div class="two">
+          <div><div class="plate" id="grid"></div>
+            <div class="legend"><span><i style="background:#0f766e"></i>Highest concentration</span><span><i style="background:#cfeeea"></i>Lowest concentration</span><span><i style="background:#f3d9a8"></i>Blank (diluent only)</span><span><i style="background:#fff"></i>Empty</span></div></div>
+          <table id="conc"></table>
+        </div>
+      </section>
+
+      <section class="pane" id="deck">
+        <h3>Deck layout</h3>
+        <p class="lead">The deck is drawn for the procedure, so the person at the robot can load it and compare it by eye before approving.</p>
+        <div class="chips" id="chips"></div>
+        <div class="dk">
+          <div class="scene"><svg id="deckv" viewBox="0 0 640 330" role="img" aria-label="Top view of an instrument deck with tips, sample plates, reagents and destination plates"></svg></div>
+          <div>
+            <table id="deckt"></table>
+            <div class="legend" style="margin-top:12px"><span><i style="background:#cbd5e1;border-radius:3px"></i>Tips</span><span><i style="background:#99d5cd;border-radius:3px"></i>Samples</span><span><i style="background:#f3d9a8;border-radius:3px"></i>Reagents</span><span><i style="background:#1d3557;border-radius:3px"></i>Destination</span></div>
+            <p class="small" id="deckn" style="margin:10px 0 0"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane" id="checks">
+        <h3>Checks</h3>
+        <p class="lead">Fixed code calculates the volumes and tests the plan. A plan that fails a check is refused with the reason, and it cannot be approved.</p>
+        <div class="two">
+          <div><div class="verdict" id="verdict"></div><div id="checklist"></div></div>
+          <table id="sim"></table>
+        </div>
+      </section>
+
+      <section class="pane" id="transfers">
+        <h3>Transfers</h3>
+        <p class="lead">Before approving, the scientist can watch each planned move: where the pipette takes liquid, where it puts it, and how full the tip is.</p>
+        <div class="tv">
+          <div>
+            <div class="scene"><svg id="scene" viewBox="0 0 720 404" role="img" aria-label="Drawing of a reservoir, a 96-well plate, a tip rack and the path of the pipette between them"></svg></div>
+            <div class="tl"><button class="play" id="play">Play</button><input type="range" id="scrub" min="0" max="0" step="1" value="0" aria-label="Move number"></div>
+          </div>
+          <div>
+            <div class="stepcard">
+              <div class="n" id="sn"></div><div class="d" id="sd"></div>
+              <div class="tipbox"><svg id="tip" viewBox="0 0 54 120" width="54" height="120"></svg>
+                <div><div class="small">In the tip</div><div id="tv" style="font-weight:600"></div><div class="small">of 300 µL that the pipette holds</div></div></div>
+              <table>
+                <tr><td>From</td><td class="u" id="sf"></td></tr>
+                <tr><td>To</td><td class="u" id="st"></td></tr>
+                <tr><td>Mix after</td><td class="u" id="sm"></td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane" id="approval">
+        <h3>Approval</h3>
+        <p class="lead">A named person sees the exact commands and approves them. On this page approval unlocks the protocol file and the run record. Nothing is sent to a robot.</p>
+        <div class="two">
+          <pre id="cmds"></pre>
+          <div>
+            <div class="field"><small>Procedure and version</small>Serial dilution, version 0.1</div>
+            <div class="field"><small>Fingerprint of these commands (SHA-256)</small><span id="fp">calculating</span></div>
+            <div class="field"><small>Approver</small><input id="who" placeholder="Type the name of the person approving" autocomplete="off"></div>
+            <button class="btn" id="approve" disabled>Approve these commands</button>
+            <div id="after" style="display:none">
+              <button class="btn s" id="dlp">Download protocol file</button><button class="btn s" id="dlr">Download run record</button>
+            </div>
+            <p class="small" id="apnote"></p>
+            <details><summary class="small">Show the protocol file that these commands come from</summary><pre id="proto" style="margin-top:8px"></pre></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane" id="record">
+        <h3>Run record</h3>
+        <p class="lead">The record keeps who approved, which version was planned, the parameters, every check and the fingerprint of the commands, so the work can be repeated and reviewed.</p>
+        <div class="two">
+          <div id="rsteps"></div>
+          <pre id="rjson"></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <h2>What exists in the code today</h2>
+  <div class="status">
+    <table>
+      <tr><th>Part</th><th>Evidence level</th><th>What that means</th></tr>
+      <tr><td>Opentrons OT-2 connector</td><td><span class="ev h">Run on hardware, in part</span></td><td>On November 20, 2026 a protocol upload, run status, homing, start, pause, resume, stop and one pipette movement ran on a physical OT-2. Reading the deck failed. No liquid was moved.</td></tr>
+      <tr><td>Hamilton STAR family, through PyLabRobot</td><td><span class="ev">Simulated</span></td><td>Generated protocol files are dry-run on PyLabRobot's logging backend, which records each command. Tips and volumes are not tracked in that dry run. Not run on an instrument.</td></tr>
+      <tr><td>Beckman Biomek</td><td><span class="ev f">File generated</span></td><td>Generates method files for a person to run. Never connected to an instrument.</td></tr>
+      <tr><td>Cellario scheduler and laboratory database</td><td><span class="ev">Mock only</span></td><td>Tested against mock systems only.</td></tr>
+      <tr><td>Nine benchtop devices</td><td><span class="ev">Simulated</span></td><td>Plate readers, sealer, peeler, centrifuge, incubator, thermocycler, barcode reader and plate hotel exist as simulations.</td></tr>
+      <tr><td>Approval step, run records, automated tests</td><td><span class="ev h">In the code</span></td><td>A run cannot start without approval, each run is recorded, and automated test suites run on every change.</td></tr>
+      <tr><td>The planner on this page</td><td><span class="ev">Simulated</span></td><td>Plans and checks one procedure in the browser and writes an Opentrons protocol file. Files written for two sets of values pass the Opentrons simulator (see the examples folder). No file from this page has been run on a robot.</td></tr>
+      <tr><td>The <a href="simulator.html">deck simulator</a></td><td><span class="ev">Simulated</span></td><td>Checks a planned plate move on a model of a Hamilton STARlet deck for collisions, broken rules and moves the gripper cannot make. Deck and labware sizes come from PyLabRobot; the gripper dimensions are assumed. Not compared with an instrument, and not yet a required step in the Hamilton connector.</td></tr>
+      <tr><td>Library of released procedures, shared team workspace</td><td><span class="ev f">Not built</span></td><td>Planned work.</td></tr>
+    </table>
+  </div>
+
+  <footer>OpenLabAI is open source under the MIT license. Code: <a href="https://github.com/nygmeta/OpenLabAI">github.com/nygmeta/OpenLabAI</a>.</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg', ROWS = 'ABCDEFGH';
+  var PIP = {min: 20, max: 300}, WELL_MAX = 360, RES_USABLE = 13500, TIP_COUNT = 96, DIL = '#f3d9a8';
+  var $ = function (id) { return document.getElementById(id); };
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function shade(i, n) {                          // colour for point i of n: dark teal to pale teal
+    var a = [15, 118, 110], b = [207, 238, 234], k = n > 1 ? i / (n - 1) : 0;
+    return 'rgb(' + a.map(function (v, j) { return Math.round(v + (b[j] - v) * k); }).join(',') + ')';
+  }
+  function svgEl(svg, n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; }
+
+  // ---------------------------------------------------------------- the plan: every number on the page is calculated here
+  var S = {factor: 2, points: 8, reps: 3, vol: 100, blank: true}, PLAN, approved = null, fingerprint = '';
+  function readInputs() {
+    S.factor = parseFloat($('i_factor').value); S.points = parseInt($('i_points').value, 10); S.reps = parseInt($('i_reps').value, 10);
+    S.vol = parseFloat($('i_vol').value); S.blank = $('i_blank').checked;
+  }
+  function makePlan(S) {
+    var bad = [S.factor, S.points, S.reps, S.vol].some(function (v) { return isNaN(v); }) || !(S.factor > 1) || !(S.vol > 0);
+    var f = S.factor > 1 ? S.factor : 2, n = Math.min(11, Math.max(2, S.points || 2)), reps = Math.min(8, Math.max(1, S.reps || 1)), vol = S.vol > 0 ? S.vol : 100;
+    var T = r1(vol / (f - 1)), D = r1(vol), start = r1(vol + T), mix = r1(Math.max(PIP.min, Math.min(PIP.max, 0.8 * (D + T))));
+    var cmds = [], moves = [], tips = 0, rows = ROWS.slice(0, reps).split('');
+    function name(o) { return o.res !== undefined ? 'reservoir A' + (o.res + 1) + (o.res === 0 ? ' (diluent)' : o.res === 1 ? ' (stock)' : ' (waste)') : 'plate ' + ROWS[o.r] + (o.c + 1); }
+    function tip() { cmds.push('pick_up_tip'); tips++; } function drop() { cmds.push('drop_tip'); }
+    function move(v, from, to, liq, mixV, kind) {
+      cmds.push('aspirate ' + v + ' µL   ' + name(from)); cmds.push('dispense ' + v + ' µL   ' + name(to));
+      if (mixV) cmds.push('mix 3 x ' + mixV + ' µL  ' + name(to));
+      moves.push({vol: v, from: from, to: to, liq: liq, mix: mixV, kind: kind});
+    }
+    tip();                                                                            // 1. diluent, one tip
+    rows.forEach(function (_, r) { for (var c = 1; c < n; c++) move(D, {res: 0}, {r: r, c: c}, DIL, 0, 'diluent'); if (S.blank) move(D, {res: 0}, {r: r, c: 11}, DIL, 0, 'diluent'); });
+    drop(); tip();                                                                    // 2. stock into the first well of each row, one tip
+    rows.forEach(function (_, r) { move(start, {res: 1}, {r: r, c: 0}, shade(0, n), 0, 'stock'); });
+    drop();
+    rows.forEach(function (_, r) { for (var c = 0; c < n - 1; c++) { tip(); move(T, {r: r, c: c}, {r: r, c: c + 1}, shade(c + 1, n), mix, 'dilute'); drop(); } });   // 3. serial transfers
+    rows.forEach(function (_, r) { tip(); move(T, {r: r, c: n - 1}, {res: 11}, shade(n - 1, n), 0, 'remove'); drop(); });                                           // 4. remove the extra volume
+    var needDil = r1(reps * ((n - 1) * D + (S.blank ? D : 0))), needStock = r1(reps * start);
+    var vols = [D, start, T, mix], lo = Math.min.apply(null, vols), hi = Math.max.apply(null, vols), full = r1(Math.max(start, D + T));
+    var checks = [
+      {ok: S.factor > 1 && S.factor <= 20, t: 'Dilution factor is usable', d: 'Factor ' + S.factor + '; it must be above 1 and at most 20'},
+      {ok: S.points >= 2 && S.points <= 11 && S.reps >= 1 && S.reps <= 8, t: 'The layout fits the plate', d: S.points + ' points and ' + S.reps + ' replicates; up to 11 points and 8 rows fit, column 12 is kept for blanks'},
+      {ok: lo >= PIP.min && hi <= PIP.max, t: 'Every volume is inside the pipette range', d: 'Smallest ' + lo + ' µL, largest ' + hi + ' µL; the pipette handles ' + PIP.min + ' to ' + PIP.max + ' µL'},
+      {ok: full <= WELL_MAX, t: 'No well is overfilled', d: 'The fullest well holds ' + full + ' µL; a well holds ' + WELL_MAX + ' µL'},
+      {ok: needDil <= RES_USABLE && needStock <= RES_USABLE, t: 'Enough room for stock and diluent', d: 'Needs ' + r1(needStock / 1000) + ' mL stock and ' + r1(needDil / 1000) + ' mL diluent; one reservoir channel gives 13.5 mL'},
+      {ok: tips <= TIP_COUNT, t: 'Enough tips', d: tips + ' needed, ' + TIP_COUNT + ' in one rack'}
+    ];
+    return {f: f, n: n, reps: reps, T: T, D: D, start: start, mix: mix, cmds: cmds, moves: moves, tips: tips, needDil: needDil, needStock: needStock, checks: checks,
+            ok: !bad && checks.every(function (c) { return c.ok; }), rows: rows, name: name};
+  }
+  function commandText(P) { return P.cmds.map(function (c, i) { return (i + 1 < 10 ? '  ' : i + 1 < 100 ? ' ' : '') + (i + 1) + '  ' + c; }).join('\n'); }
+  function protocolText(P, who) {
+    var safe = String(who || '').replace(/[^\w .,-]/g, '').slice(0, 60), L = [];
+    L.push('from opentrons import protocol_api', '', 'metadata = {', '    "protocolName": "Serial dilution, OpenLabAI planner v0.1",', '    "author": "' + safe + '",',
+      '    "description": "' + S.factor + '-fold serial dilution, ' + P.n + ' points, ' + P.reps + ' replicates, ' + P.D + ' uL final volume. Commands fingerprint ' + fingerprint.slice(0, 16) + '.",', '}',
+      'requirements = {"robotType": "OT-2", "apiLevel": "2.15"}', '', '', 'def run(protocol: protocol_api.ProtocolContext):',
+      '    plate = protocol.load_labware("corning_96_wellplate_360ul_flat", 1)', '    reservoir = protocol.load_labware("nest_12_reservoir_15ml", 2)',
+      '    tips = protocol.load_labware("opentrons_96_tiprack_300ul", 3)', '    p300 = protocol.load_instrument("p300_single_gen2", "right", tip_racks=[tips])',
+      '    diluent, stock, waste = reservoir["A1"], reservoir["A2"], reservoir["A12"]', '    rows = ' + JSON.stringify(P.rows), '    points = ' + P.n, '',
+      '    # 1. diluent into the dilution wells' + (S.blank ? ' and the blank well' : '') + ', one tip', '    p300.pick_up_tip()', '    for row in rows:', '        for col in range(2, points + 1):',
+      '            p300.aspirate(' + P.D + ', diluent)', '            p300.dispense(' + P.D + ', plate[row + str(col)])');
+    if (S.blank) L.push('        p300.aspirate(' + P.D + ', diluent)', '        p300.dispense(' + P.D + ', plate[row + "12"])');
+    L.push('    p300.drop_tip()', '', '    # 2. stock into the first well of each row, one tip', '    p300.pick_up_tip()', '    for row in rows:', '        p300.aspirate(' + P.start + ', stock)',
+      '        p300.dispense(' + P.start + ', plate[row + "1"])', '    p300.drop_tip()', '', '    # 3. serial transfers with mixing, a new tip for each', '    for row in rows:', '        for col in range(1, points):',
+      '            p300.pick_up_tip()', '            p300.aspirate(' + P.T + ', plate[row + str(col)])', '            p300.dispense(' + P.T + ', plate[row + str(col + 1)])',
+      '            p300.mix(3, ' + P.mix + ', plate[row + str(col + 1)])', '            p300.drop_tip()', '', '    # 4. remove the extra volume from the last well of each row', '    for row in rows:',
+      '        p300.pick_up_tip()', '        p300.aspirate(' + P.T + ', plate[row + str(points)])', '        p300.dispense(' + P.T + ', waste)', '        p300.drop_tip()', '');
+    return L.join('\n');
+  }
+  function recordObject(P) {
+    return {procedure: 'Serial dilution', version: '0.1', instrument: 'Opentrons OT-2, 300 uL single-channel pipette', evidence_level: 'simulated in the browser, not run on a robot',
+      parameters: {dilution_factor_fold: S.factor, points_per_row: P.n, replicate_rows: P.reps, final_volume_ul: P.D, blank_wells: S.blank},
+      calculated: {transfer_volume_ul: P.T, stock_in_first_well_ul: P.start, mix_volume_ul: P.mix, stock_needed_ul: P.needStock, diluent_needed_ul: P.needDil, tips: P.tips, commands: P.cmds.length},
+      checks: P.checks.map(function (c) { return {check: c.t, passed: c.ok, detail: c.d}; }), commands_sha256: fingerprint,
+      approved_by: approved ? approved.who : null, approved_at: approved ? approved.at : null};
+  }
+  function hash(text, done) {
+    if (window.crypto && crypto.subtle && window.TextEncoder) crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+      done(Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('')); }, function () { done(''); });
+    else done('');
+  }
+  function download(name, text, type) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: type})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+
+  // ---------------------------------------------------------------- screens
+  function row(a, b) { return '<tr><td>' + a + '</td><td class="u">' + b + '</td></tr>'; }
+  function drawCalc(P) {
+    $('calc').innerHTML = '<tr><th>Calculated by code</th><th></th></tr>' + row('Transfer between wells', P.T + ' µL') + row('Diluent in each dilution well', P.D + ' µL') + row('Stock in the first well', P.start + ' µL') +
+      row('Mix volume', P.mix + ' µL') + row('Stock needed', r1(P.needStock / 1000) + ' mL') + row('Diluent needed', r1(P.needDil / 1000) + ' mL') + row('Tips', P.tips) + row('Commands', P.cmds.length);
+  }
+  function drawPlate(P) {
+    var h = '<span></span>', c, r; for (c = 1; c <= 12; c++) h += '<span>' + c + '</span>';
+    for (r = 0; r < 8; r++) { h += '<span>' + ROWS[r] + '</span>';
+      for (c = 0; c < 12; c++) { var bg = '#fff'; if (r < P.reps && c < P.n) bg = shade(c, P.n); else if (r < P.reps && c === 11 && S.blank) bg = DIL;
+        h += '<div class="well" style="background:' + bg + '"></div>'; } }
+    $('grid').innerHTML = h;
+    var t = '<tr><th>Column</th><th>Dilution</th><th>Stock</th></tr>';
+    for (c = 0; c < P.n; c++) { var k = Math.pow(P.f, c); t += '<tr><td>' + (c + 1) + '</td><td>1 in ' + r1(k) + '</td><td class="u">' + (100 / k >= 1 ? r1(100 / k) : (100 / k).toPrecision(2)) + ' %</td></tr>'; }
+    if (S.blank) t += '<tr><td>12</td><td>Blank</td><td class="u">0 %</td></tr>';
+    $('conc').innerHTML = t;
+  }
+  // deck: the OT-2 slot map of this plan, and example layouts for other procedure types
+  var COL = {tips: ['#cbd5e1', '#14213d'], sample: ['#99d5cd', '#14213d'], reagent: ['#f3d9a8', '#14213d'], dest: ['#1d3557', '#ffffff']};
+  function many(role, nm, n, from) { var a = []; for (var i = from || 1; i <= n; i++) a.push([role, nm + ' ' + i]); return a; }
+  var T3 = ['tips', 'Tips 300 µL'], T50 = ['tips', 'Tips 50 µL'];
+  var EX = {
+    transfer: {name: 'Plate-to-plate transfer', cols: [[T3, T3], many('sample', 'Source', 2), many('dest', 'Dest', 2)]},
+    norm: {name: 'Normalization', cols: [[T3, T3, T50], many('sample', 'Sample', 3), [['reagent', 'Diluent']], many('dest', 'Dest', 3)]},
+    pcr: {name: 'PCR setup', cols: [[T50, T50, T50, T50, T50], many('sample', 'Source', 5), many('reagent', 'Primer', 3).concat([['reagent', 'Master mix']]), many('dest', 'Dest', 5)]},
+    pool: {name: 'Pooling', cols: [[T3, T3, T3, T3, T3], many('sample', 'PCR plate', 5), many('sample', 'PCR plate', 10, 6), [['dest', 'Pool plate']]]},
+    hit: {name: 'Hit picking', cols: [[T3, T3, T3, T3, T3], many('sample', 'Source', 5), many('sample', 'Source', 10, 6), many('dest', 'Dest', 5)]}
+  };
+  var deckKey = 'serial';
+  function drawDeck() {
+    var svg = $('deckv'), chips = $('chips'), keys = ['serial'].concat(Object.keys(EX));
+    chips.innerHTML = '';
+    keys.forEach(function (k) { var b = document.createElement('button'); b.className = k === deckKey ? 'on' : ''; b.innerHTML = (k === 'serial' ? 'Serial dilution' : EX[k].name) + '<small>' + (k === 'serial' ? 'this plan' : 'example') + '</small>';
+      b.addEventListener('click', function () { deckKey = k; drawDeck(); }); chips.appendChild(b); });
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svgEl(svg, 'rect', {x: 8, y: 8, width: 624, height: 300, rx: 10, fill: '#eef1f5', stroke: '#b9c3cf'});
+    var count = {};
+    function slot(x, y, w, h, it, num) {
+      if (it) { count[it[0]] = (count[it[0]] || 0) + 1; svgEl(svg, 'rect', {x: x, y: y, width: w, height: h, rx: 5, fill: COL[it[0]][0]});
+        svgEl(svg, 'text', {x: x + w / 2, y: y + h / 2 + 4, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: COL[it[0]][1], 'font-family': 'system-ui, sans-serif'}, it[1]); }
+      else svgEl(svg, 'rect', {x: x, y: y, width: w, height: h, rx: 5, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-dasharray': '4 3'});
+      if (num) svgEl(svg, 'text', {x: x + 7, y: y + 13, 'font-size': 10, fill: it && it[0] === 'dest' ? '#dbe4f0' : '#64748b', 'font-family': 'system-ui, sans-serif'}, num);
+    }
+    if (deckKey === 'serial') {                    // the OT-2 deck: slots 1 to 11 and the trash, front row at the bottom
+      var used = {1: ['dest', '96-well plate'], 2: ['reagent', 'Reservoir'], 3: T3};
+      for (var s = 1; s <= 12; s++) { var cx = (s - 1) % 3, ry = Math.floor((s - 1) / 3), x = 100 + cx * 150, y = 232 - ry * 70;
+        if (s === 12) { svgEl(svg, 'rect', {x: x, y: y, width: 140, height: 60, rx: 5, fill: '#e2e8f0', stroke: '#94a3b8'}); svgEl(svg, 'text', {x: x + 70, y: y + 34, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#475569', 'font-family': 'system-ui, sans-serif'}, 'Trash'); }
+        else slot(x, y, 140, 60, used[s], 'Slot ' + s); }
+      $('deckt').innerHTML = '<tr><th>Serial dilution</th><th>Labware in the protocol file</th></tr>' + row('Slot 1', 'corning_96_wellplate_360ul_flat') + row('Slot 2', 'nest_12_reservoir_15ml') + row('Slot 3', 'opentrons_96_tiprack_300ul') + row('Right mount', 'p300_single_gen2');
+      $('deckn').textContent = 'Reservoir channel A1 holds the diluent, A2 the stock and A12 takes the waste. These are the positions written into the protocol file.';
+    } else {
+      var d = EX[deckKey], n = d.cols.length, cw = 104, gap = 14, x0 = (640 - (n * cw + (n - 1) * gap)) / 2;
+      d.cols.forEach(function (col, i) { var xx = x0 + i * (cw + gap); svgEl(svg, 'rect', {x: xx - 5, y: 20, width: cw + 10, height: 272, rx: 6, fill: '#ffffff', stroke: '#cbd5e1'});
+        for (var r = 0; r < 5; r++) slot(xx, 27 + r * 52, cw, 46, col[r]); });
+      $('deckt').innerHTML = '<tr><th>' + d.name + '</th><th>On the deck</th></tr>' + row('Tip racks', count.tips || 0) + row('Sample plates', count.sample || 0) + row('Reagent positions', count.reagent || 0) + row('Destination plates', count.dest || 0);
+      $('deckn').textContent = 'Example layout for a larger deck. This procedure type cannot be planned on this page yet.';
+    }
+    svgEl(svg, 'text', {x: 320, y: 324, 'text-anchor': 'middle', 'font-size': 11, fill: '#5b6577', 'font-family': 'system-ui, sans-serif'}, 'Front of the instrument');
+  }
+  function drawChecks(P) {
+    $('verdict').className = 'verdict' + (P.ok ? '' : ' f'); $('verdict').textContent = P.ok ? 'The plan passes every check.' : 'The plan is refused. Change the parameters marked below.';
+    $('checklist').innerHTML = P.checks.map(function (c) { return '<div class="check' + (c.ok ? '' : ' f') + '"><div class="m">' + (c.ok ? '✓' : '×') + '</div><div>' + c.t + '<small>' + c.d + '</small></div></div>'; }).join('') +
+      '<div class="check w"><div class="m">!</div><div>The deck is not read from a robot on this page<small>A person must confirm by eye that the deck matches the plan before a run</small></div></div>';
+    var asp = P.moves.length, mixes = P.moves.filter(function (m) { return m.mix; }).length;
+    $('sim').innerHTML = '<tr><th>The whole run, counted from the commands</th><th></th></tr>' + row('Aspirate steps', asp) + row('Dispense steps', asp) + row('Mix steps', mixes) + row('Tips used', P.tips) + row('Commands in total', P.cmds.length);
+  }
+  // transfers: a drawing of the deck and the path of the pipette for each planned move
+  var cur = 0, t = 0.5, playing = false, last = null, wells = [], dyn;
+  function iso(X, Y, z) { return [330 + (X - Y) * 0.866, 78 + (X + Y) * 0.5 - (z || 0)]; }
+  function pts(list) { return list.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); }
+  var RES = {X: 20, Y: 0, W: 180, D: 120}, PLT = {X: 20, Y: 190, W: 180, D: 120}, TIPS = {X: 250, Y: 0, W: 180, D: 120};
+  function wellXY(c, r) { return [PLT.X + 9 + (c + .5) * 13.5, PLT.Y + 8 + (r + .5) * 13]; }
+  function point(o) { var q = o.res !== undefined ? [RES.X + 9 + (o.res + .5) * 13.5, RES.Y + 60] : wellXY(o.c, o.r); return iso(q[0], q[1], 4); }
+  function buildScene(P) {
+    var svg = $('scene'); while (svg.firstChild) svg.removeChild(svg.firstChild); wells = [];
+    function slab(X, Y, W, D, h, top, side, label) {
+      svgEl(svg, 'polygon', {points: pts([iso(X, Y + D), iso(X + W, Y + D), iso(X + W, Y + D, -h), iso(X, Y + D, -h)]), fill: side});
+      svgEl(svg, 'polygon', {points: pts([iso(X + W, Y), iso(X + W, Y + D), iso(X + W, Y + D, -h), iso(X + W, Y, -h)]), fill: side, opacity: .8});
+      svgEl(svg, 'polygon', {points: pts([iso(X, Y), iso(X + W, Y), iso(X + W, Y + D), iso(X, Y + D)]), fill: top, stroke: '#9aa7b8', 'stroke-width': 1});
+      var c = iso(X + W / 2, Y + D + 26, -h); svgEl(svg, 'text', {x: c[0], y: c[1], 'text-anchor': 'middle', 'font-size': 11, fill: '#5b6577', 'font-family': 'system-ui, sans-serif'}, label);
+    }
+    slab(RES.X, RES.Y, RES.W, RES.D, 16, '#eef2f7', '#cfd8e3', 'Reservoir: diluent, stock, waste');
+    for (var i = 0; i < 12; i++) { var a = RES.X + 9 + i * 13.5, f = i === 0 ? DIL : i === 1 ? shade(0, P.n) : i === 11 ? '#cbd5e1' : '#ffffff';
+      svgEl(svg, 'polygon', {points: pts([iso(a + 2, RES.Y + 10, 1), iso(a + 11.5, RES.Y + 10, 1), iso(a + 11.5, RES.Y + 110, 1), iso(a + 2, RES.Y + 110, 1)]), fill: f, stroke: '#b9c3cf', 'stroke-width': .7}); }
+    slab(TIPS.X, TIPS.Y, TIPS.W, TIPS.D, 22, '#eef2f7', '#cfd8e3', 'Tip rack');
+    for (var r = 0; r < 8; r++) for (var c2 = 0; c2 < 12; c2++) { var q = iso(TIPS.X + 9 + (c2 + .5) * 13.5, TIPS.Y + 8 + (r + .5) * 13, 1); svgEl(svg, 'ellipse', {cx: q[0], cy: q[1], rx: 3.6, ry: 2.1, fill: (r * 12 + c2) < P.tips ? '#94a3b8' : '#ffffff', stroke: '#94a3b8', 'stroke-width': .6}); }
+    slab(PLT.X, PLT.Y, PLT.W, PLT.D, 12, '#ffffff', '#cfd8e3', '96-well plate');
+    for (var r2 = 0; r2 < 8; r2++) { wells[r2] = []; for (var c3 = 0; c3 < 12; c3++) { var w = wellXY(c3, r2), q2 = iso(w[0], w[1], 1), inPlan = r2 < P.reps && (c3 < P.n || (c3 === 11 && S.blank));
+        wells[r2][c3] = svgEl(svg, 'ellipse', {cx: q2[0], cy: q2[1], rx: 5.1, ry: 2.95, fill: '#ffffff', stroke: inPlan ? '#64748b' : '#cbd5e1', 'stroke-width': .8}); } }
+    dyn = svgEl(svg, 'g', {});
+    $('scrub').max = Math.max(0, P.moves.length - 1);
+  }
+  function drawMove(P) {
+    if (!P.moves.length) return; if (cur > P.moves.length - 1) cur = P.moves.length - 1;
+    var s = P.moves[cur], A = point(s.from), B = point(s.to), C = [(A[0] + B[0]) / 2, Math.min(A[1], B[1]) - 95], u = Math.min(t, 1), done = cur + (u >= 1 ? 1 : 0), col = {}, k, m;
+    for (k = 0; k < done; k++) { m = P.moves[k]; if (m.to.res === undefined) col[m.to.r + '_' + m.to.c] = m.liq; }
+    for (var r = 0; r < 8; r++) for (var c = 0; c < 12; c++) wells[r][c].setAttribute('fill', col[r + '_' + c] || '#ffffff');
+    while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
+    svgEl(dyn, 'path', {d: 'M' + A[0] + ' ' + A[1] + ' Q' + C[0] + ' ' + C[1] + ' ' + B[0] + ' ' + B[1], fill: 'none', stroke: '#14213d', 'stroke-width': 1.4, 'stroke-dasharray': '5 4', opacity: .7});
+    svgEl(dyn, 'circle', {cx: A[0], cy: A[1], r: 4, fill: 'none', stroke: '#14213d', 'stroke-width': 1.4}); svgEl(dyn, 'circle', {cx: B[0], cy: B[1], r: 4, fill: '#14213d'});
+    var x = (1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * C[0] + u * u * B[0], y = (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * C[1] + u * u * B[1];
+    svgEl(dyn, 'line', {x1: x, y1: y - 62, x2: x, y2: y - 30, stroke: '#475569', 'stroke-width': 7, 'stroke-linecap': 'round'});
+    svgEl(dyn, 'polygon', {points: pts([[x - 4.5, y - 30], [x + 4.5, y - 30], [x + 1.2, y], [x - 1.2, y]]), fill: '#ffffff', stroke: '#475569', 'stroke-width': 1});
+    if (u < 1) svgEl(dyn, 'polygon', {points: pts([[x - 3.2, y - 21], [x + 3.2, y - 21], [x + 1, y - 1], [x - 1, y - 1]]), fill: s.liq});
+    $('sn').textContent = 'Move ' + (cur + 1) + ' of ' + P.moves.length; $('sd').textContent = (s.kind === 'remove' ? 'Remove ' : 'Transfer ') + s.vol + ' µL';
+    $('sf').textContent = P.name(s.from); $('st').textContent = P.name(s.to); $('sm').textContent = s.mix ? '3 times, ' + s.mix + ' µL' : 'no'; $('tv').textContent = (u < 1 ? s.vol : 0) + ' µL';
+    var tip = $('tip'); while (tip.firstChild) tip.removeChild(tip.firstChild);
+    var hgt = (u < 1 ? s.vol : 0) / 300 * 92, y0 = 112 - hgt, wAt = 3 + (112 - y0) / 104 * 17;
+    if (hgt > 0) svgEl(tip, 'polygon', {points: pts([[27 - wAt, y0], [27 + wAt, y0], [30, 112], [24, 112]]), fill: s.liq});
+    svgEl(tip, 'polygon', {points: '7,8 47,8 30,112 24,112', fill: 'none', stroke: '#475569', 'stroke-width': 1.6});
+    $('scrub').value = cur; $('play').textContent = playing ? 'Pause' : 'Play';
+  }
+  function tick(ts) { if (!playing) return; if (last === null) last = ts; t += (ts - last) / 900; last = ts;
+    if (t >= 1) { if (cur < PLAN.moves.length - 1) { cur++; t = 0; } else { t = 1; playing = false; } }
+    drawMove(PLAN); if (playing) requestAnimationFrame(tick); }
+  function drawApproval(P) {
+    var text = commandText(P); $('cmds').textContent = '# Serial dilution v0.1, OT-2, ' + P.cmds.length + ' commands\n' + text;
+    $('fp').textContent = 'calculating';
+    hash(text, function (h) { fingerprint = h; $('fp').textContent = h ? h.slice(0, 16) + '…' + h.slice(-8) : 'not available in this browser'; $('proto').textContent = protocolText(P, approved ? approved.who : ''); drawRecord(P); });
+    var ready = P.ok && $('who').value.trim().length > 1;
+    $('approve').disabled = !ready || !!approved; $('after').style.display = approved ? 'block' : 'none';
+    $('apnote').textContent = approved ? 'Approved by ' + approved.who + ' at ' + approved.at + '.' : !P.ok ? 'The plan is refused by the checks, so it cannot be approved.' : 'Type a name to approve. Changing a parameter afterwards cancels the approval.';
+  }
+  function drawRecord(P) {
+    $('rjson').textContent = JSON.stringify(recordObject(P), null, 2);
+    $('rsteps').innerHTML = '<div class="step"><span>Plan</span><span>' + (P.ok ? 'Written and checked: passes every check' : 'Refused by the checks') + '</span></div>' +
+      '<div class="step"><span>Commands</span><span>' + P.cmds.length + ' commands, ' + P.tips + ' tips</span></div>' +
+      '<div class="step"><span>Approval</span><span>' + (approved ? 'Approved by ' + approved.who : 'Not approved yet') + '</span></div>' +
+      '<div class="step"><span>Time of approval</span><span>' + (approved ? approved.at : 'none') + '</span></div>' +
+      '<div class="step"><span>Evidence level</span><span><span class="ev">Simulated</span> in the browser, not run on a robot</span></div>';
+  }
+  function refresh() {
+    readInputs(); approved = null; PLAN = makePlan(S);
+    drawCalc(PLAN); drawPlate(PLAN); drawDeck(); drawChecks(PLAN); buildScene(PLAN);
+    cur = 0; for (var i = 0; i < PLAN.moves.length; i++) if (PLAN.moves[i].kind === 'stock') { cur = i; break; }
+    t = 0.5; playing = false; drawMove(PLAN); drawApproval(PLAN); drawRecord(PLAN);
+  }
+  ['i_factor', 'i_points', 'i_reps', 'i_vol', 'i_blank'].forEach(function (id) { $(id).addEventListener('input', refresh); });
+  $('who').addEventListener('input', function () { drawApproval(PLAN); });
+  $('approve').addEventListener('click', function () { approved = {who: $('who').value.trim().slice(0, 60), at: new Date().toISOString()}; drawApproval(PLAN); drawRecord(PLAN); });
+  $('dlp').addEventListener('click', function () { download('serial_dilution_openlabai.py', protocolText(PLAN, approved && approved.who), 'text/x-python'); });
+  $('dlr').addEventListener('click', function () { download('serial_dilution_run_record.json', JSON.stringify(recordObject(PLAN), null, 2), 'application/json'); });
+  $('play').addEventListener('click', function () { if (playing) { playing = false; drawMove(PLAN); return; } if (cur >= PLAN.moves.length - 1 && t >= 1) cur = 0; t = 0; playing = true; last = null; requestAnimationFrame(tick); });
+  $('scrub').addEventListener('input', function () { playing = false; cur = parseInt(this.value, 10); t = 0.5; drawMove(PLAN); });
+  function show() {
+    var id = (location.hash || '#request').slice(1), sub = id.split(':'); id = sub[0];
+    if (id === 'deck' && sub[1] && (sub[1] === 'serial' || EX[sub[1]])) { deckKey = sub[1]; drawDeck(); }
+    if (!$(id) || !$(id).classList.contains('pane')) id = 'request';
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.id === id); });
+    document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.p === id); });
+  }
+  window.addEventListener('hashchange', show);
+  (function () {                                  // a link can carry the parameters: ?f=3&n=6&r=2&v=90&blank=0
+    var q = new URLSearchParams(location.search), m = {f: 'i_factor', n: 'i_points', r: 'i_reps', v: 'i_vol'};
+    Object.keys(m).forEach(function (k) { if (q.has(k) && !isNaN(parseFloat(q.get(k)))) $(m[k]).value = parseFloat(q.get(k)); });
+    if (q.has('blank')) $('i_blank').checked = q.get('blank') !== '0';
+  })();
+  refresh(); show();
+})();
+</script>
+</body>
+</html>

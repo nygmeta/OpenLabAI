@@ -11,6 +11,14 @@
   in Biomek Software; it moves from "Implemented" to "Partial".
 
 ### Added
+- `web/`: two browser pages, published at <https://nygmeta.github.io/OpenLabAI/>. A
+  planner for one procedure (a serial dilution on the OT-2) and a deck simulator for
+  plate moves on a model of a Hamilton STARlet deck. Neither controls a robot. Test:
+  `web/test_deck_sim.js` (221 checks).
+- `simulator/`: the deck simulator in Python (`deck_sim.py`), an example deck built
+  from PyLabRobot definitions, 29 test cases and `test_deck_sim.py` (219 checks). It
+  is a model: the gripper dimensions are assumed and its answers have not been
+  compared with an instrument.
 - GitHub Actions workflow that runs every test suite on each push and pull request.
 - `mcp_servers/fake_ot2.py`, a fake Opentrons HTTP API for tests, and
   `mcp_servers/test_ot2_server.py` (35 checks), which covers the OT-2 execution

@@ -1,0 +1,452 @@
+{
+ "about": "Shared test cases for the deck simulator. simulator/test_deck_sim.py runs them through the Python engine and web/test_deck_sim.js through the JavaScript engine. Each case starts from the example deck, applies the setup moves (which must pass), then checks one move. Clearances are in millimetres.",
+ "deck": "simulator/example_starlet_deck.json",
+ "cases": [
+  {
+   "name": "Flat plate to an empty site on the same carrier, default grip",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_3"
+   },
+   "expect": {
+    "code": "OK",
+    "category": "pass",
+    "hit": null,
+    "clearance": 42.3,
+    "after": {
+     "site": "plates_3",
+     "rot": 0
+    }
+   }
+  },
+  {
+   "name": "Same move with the CO-RE gripper",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_3",
+    "arm": "core"
+   },
+   "expect": {
+    "code": "OK",
+    "category": "pass",
+    "hit": null,
+    "after": {
+     "site": "plates_3",
+     "rot": 0
+    }
+   }
+  },
+  {
+   "name": "Flat plate to the reader tray, fingers on the long sides",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1",
+    "pickup_direction": "left",
+    "drop_direction": "left"
+   },
+   "expect": {
+    "code": "OK",
+    "category": "pass",
+    "hit": null,
+    "clearance": 35.9,
+    "after": {
+     "site": "tray_1",
+     "rot": 0
+    }
+   }
+  },
+  {
+   "name": "Flat plate to the reader tray with the CO-RE gripper",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1",
+    "arm": "core"
+   },
+   "expect": {
+    "code": "OK",
+    "category": "pass",
+    "hit": null,
+    "after": {
+     "site": "tray_1",
+     "rot": 0
+    }
+   }
+  },
+  {
+   "name": "Flat plate to a portrait site, turned 90 degrees on the way",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "portrait_2",
+    "drop_direction": "right"
+   },
+   "expect": {
+    "code": "OK",
+    "category": "pass",
+    "hit": null,
+    "after": {
+     "site": "portrait_2",
+     "rot": 90
+    }
+   }
+  },
+  {
+   "name": "Flat plate to a portrait site, turned 270 degrees on the way",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "portrait_2",
+    "drop_direction": "left"
+   },
+   "expect": {
+    "code": "OK",
+    "category": "pass",
+    "hit": null,
+    "after": {
+     "site": "portrait_2",
+     "rot": 270
+    }
+   }
+  },
+  {
+   "name": "Back from the portrait site, turned back",
+   "setup": [
+    {
+     "plate": "dilution_plate",
+     "to": "portrait_2",
+     "drop_direction": "right"
+    }
+   ],
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_3",
+    "pickup_direction": "right",
+    "drop_direction": "front"
+   },
+   "expect": {
+    "code": "OK",
+    "category": "pass",
+    "hit": null,
+    "after": {
+     "site": "plates_3",
+     "rot": 0
+    }
+   }
+  },
+  {
+   "name": "Deep-well plate to the reader tray: gripped above the walls, so either grip passes",
+   "move": {
+    "plate": "stock_plate",
+    "to": "tray_1"
+   },
+   "expect": {
+    "code": "OK",
+    "category": "pass",
+    "hit": null,
+    "clearance": 6.6,
+    "after": {
+     "site": "tray_1",
+     "rot": 0
+    }
+   }
+  },
+  {
+   "name": "Travel height 250 mm leaves 5.9 mm over the tip racks",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1",
+    "pickup_direction": "left",
+    "drop_direction": "left",
+    "traverse_height": 250
+   },
+   "expect": {
+    "code": "OK",
+    "category": "pass",
+    "hit": null,
+    "clearance": 5.9
+   }
+  },
+  {
+   "name": "Travel height just under the instrument limit",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1",
+    "pickup_direction": "left",
+    "drop_direction": "left",
+    "traverse_height": 284.9
+   },
+   "expect": {
+    "code": "OK",
+    "category": "pass",
+    "hit": null
+   }
+  },
+  {
+   "name": "Flat plate to the reader tray with the default grip: a finger meets the tray wall",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1"
+   },
+   "expect": {
+    "code": "E_GRIP_COLLISION_DROP",
+    "category": "collision",
+    "hit": "tray_wall_left"
+   }
+  },
+  {
+   "name": "Same with the grip from the back",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1",
+    "pickup_direction": "back"
+   },
+   "expect": {
+    "code": "E_GRIP_COLLISION_DROP",
+    "category": "collision",
+    "hit": "tray_wall_left"
+   }
+  },
+  {
+   "name": "Out of the reader tray with the default grip: a finger meets the tray wall at the pickup",
+   "setup": [
+    {
+     "plate": "dilution_plate",
+     "to": "tray_1",
+     "pickup_direction": "left",
+     "drop_direction": "left"
+    }
+   ],
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_3"
+   },
+   "expect": {
+    "code": "E_GRIP_COLLISION_PICKUP",
+    "category": "collision",
+    "hit": "tray_wall_left"
+   }
+  },
+  {
+   "name": "Travel height 235 mm: the plate meets a tip rack on the way",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1",
+    "pickup_direction": "left",
+    "drop_direction": "left",
+    "traverse_height": 235
+   },
+   "expect": {
+    "code": "E_PATH_COLLISION",
+    "category": "collision",
+    "hit": "tips_300_rack_1",
+    "clearance": -9.1
+   }
+  },
+  {
+   "name": "Travel height 200 mm on the same carrier: the plate meets the deep-well plate",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_3",
+    "traverse_height": 200
+   },
+   "expect": {
+    "code": "E_PATH_COLLISION",
+    "category": "collision",
+    "hit": "stock_plate",
+    "clearance": -37.7
+   }
+  },
+  {
+   "name": "Travel height 245 mm: 0.9 mm over a tip rack, under the 5 mm rule",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1",
+    "pickup_direction": "left",
+    "drop_direction": "left",
+    "traverse_height": 245
+   },
+   "expect": {
+    "code": "E_CLEARANCE",
+    "category": "rule",
+    "hit": "tips_300_rack_1",
+    "clearance": 0.9
+   }
+  },
+  {
+   "name": "Destination already holds a plate",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_4"
+   },
+   "expect": {
+    "code": "E_DEST_OCCUPIED",
+    "category": "rule",
+    "hit": "assay_plate"
+   }
+  },
+  {
+   "name": "Plate is already at the destination",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_1"
+   },
+   "expect": {
+    "code": "E_SAME_SITE",
+    "category": "rule",
+    "hit": null
+   }
+  },
+  {
+   "name": "Portrait site without a turn: the plate would arrive the wrong way round",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "portrait_2"
+   },
+   "expect": {
+    "code": "E_ORIENTATION",
+    "category": "rule",
+    "hit": null
+   }
+  },
+  {
+   "name": "Reader tray with a turn on the way: the plate would arrive the wrong way round",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1",
+    "drop_direction": "left"
+   },
+   "expect": {
+    "code": "E_ORIENTATION",
+    "category": "rule",
+    "hit": null
+   }
+  },
+  {
+   "name": "Back from the portrait site without turning back",
+   "setup": [
+    {
+     "plate": "dilution_plate",
+     "to": "portrait_2",
+     "drop_direction": "right"
+    }
+   ],
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_3",
+    "pickup_direction": "right",
+    "drop_direction": "right"
+   },
+   "expect": {
+    "code": "E_ORIENTATION",
+    "category": "rule",
+    "hit": null
+   }
+  },
+  {
+   "name": "CO-RE gripper asked to turn a plate",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "portrait_2",
+    "arm": "core",
+    "pickup_direction": "front",
+    "drop_direction": "right"
+   },
+   "expect": {
+    "code": "E_ARM_CANNOT_ROTATE",
+    "category": "not_possible",
+    "hit": null
+   }
+  },
+  {
+   "name": "Travel height at the instrument limit of 285 mm",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1",
+    "pickup_direction": "left",
+    "drop_direction": "left",
+    "traverse_height": 285
+   },
+   "expect": {
+    "code": "E_TRAVERSE_LIMIT",
+    "category": "not_possible",
+    "hit": null
+   }
+  },
+  {
+   "name": "Travel height of zero",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "tray_1",
+    "pickup_direction": "left",
+    "drop_direction": "left",
+    "traverse_height": 0
+   },
+   "expect": {
+    "code": "E_TRAVERSE_LIMIT",
+    "category": "not_possible",
+    "hit": null
+   }
+  },
+  {
+   "name": "Unknown plate",
+   "move": {
+    "plate": "no_such_plate",
+    "to": "plates_3"
+   },
+   "expect": {
+    "code": "E_INPUT",
+    "category": "input",
+    "hit": null
+   }
+  },
+  {
+   "name": "Unknown site",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "no_such_site"
+   },
+   "expect": {
+    "code": "E_INPUT",
+    "category": "input",
+    "hit": null
+   }
+  },
+  {
+   "name": "Unknown gripper",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_3",
+    "arm": "hand"
+   },
+   "expect": {
+    "code": "E_INPUT",
+    "category": "input",
+    "hit": null
+   }
+  },
+  {
+   "name": "Unknown direction",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_3",
+    "pickup_direction": "up"
+   },
+   "expect": {
+    "code": "E_INPUT",
+    "category": "input",
+    "hit": null
+   }
+  },
+  {
+   "name": "Travel height that is not a number",
+   "move": {
+    "plate": "dilution_plate",
+    "to": "plates_3",
+    "traverse_height": "high"
+   },
+   "expect": {
+    "code": "E_INPUT",
+    "category": "input",
+    "hit": null
+   }
+  }
+ ]
+}
