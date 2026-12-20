@@ -1,0 +1,15 @@
+Copyright (c) 2025-2026 Ainur Nygmet / ZenoVistaAI Inc. All rights reserved.
+
+This repository is published for demonstration and reference only.
+
+No license is granted. You may view the contents of this repository on GitHub
+and run the browser demo as published. You may not copy, modify, distribute,
+sublicense or use any part of it, in source or compiled form, for any other
+purpose without prior written permission from the copyright holder.
+
+Earlier versions of OpenLabAI were published under the MIT License. Copies
+obtained under that license remain subject to its terms, including the
+requirement to keep the original copyright notice.
+
+Third-party data used by the deck simulator (deck and labware dimensions from
+PyLabRobot) remains under its own license.
